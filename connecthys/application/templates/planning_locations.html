@@ -1,12 +1,5 @@
 {% extends "page.html" %}
 
-{%- block styles %}
-	{{ super() }}
-	<link href="{{ adminlte_find_resource('plugins/fullcalendar/fullcalendar.min.css', cdn='local', use_minified=False) }}" rel="stylesheet">
-	<link href="{{ adminlte_find_resource('plugins/fullcalendar/fullcalendar.print.min.css', cdn='local', use_minified=False) }}" rel="stylesheet"  media="print">
-	<link href="{{ adminlte_find_resource('plugins/fullcalendar/scheduler.min.css', cdn='local', use_minified=False) }}" rel="stylesheet">
-{%- endblock styles %}
-
 
 {% block content -%}
 	
@@ -22,24 +15,24 @@
 
 	<!-- Calendrier des locations -->
 	<div class="row">
-		<div class="col-xs-12">
-			<div class="box box-primary">
+		<div class="col-12">
+			<div class="card card-outline card-primary">
 
-				<div class="box-header with-border">
-					<h3 class="box-title">Calendrier des locations</h3>
+				<div class="card-header">
+					<h3 class="card-title">Calendrier des locations</h3>
 				</div>
 
-				<div class="box-body no-padding">
+				<div class="card-body p-0">
 					<div id="calendrier_locations"></div>
 				</div>
 
-				<div class="box-footer clearfix">
-					<ul class="pagination pagination-sm no-margin pull-right">
+				<div class="card-footer clearfix">
+					<ul class="pagination pagination-sm m-0 float-end">
 						<li>
 							<button type="button" id="annuler" class="btn btn-danger" href="{{ url_for('locations') }}" disabled>Annuler</button>
 						</li>
 						<li>
-							<button type="button" id="envoyer" class="btn btn-primary" data-toggle="modal" data-target="#modal_confirmation_envoi" disabled>Envoyer la demande</button>
+							<button type="button" id="envoyer" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modal_confirmation_envoi" disabled>Envoyer la demande</button>
 						</li>
 					</ul>
 				</div>
@@ -54,29 +47,29 @@
 			<div class="modal-content">
 
 				<div class="modal-header bg-light-blue">
-					<button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
 					<h4 class="modal-title" id="myModalLabel"><strong>Modifier une location</strong></h4>
+					<button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Fermer"></button>
 				</div>
 
 				<div class="modal-body">
 					<div class="row">
-						<div class="col-xs-12">
+						<div class="col-12">
 							<div class="form-group">
 								<label id="produit_event">Produit</label>
 
 								<h5>Période :</h5>
 								<div class="input-group">
-									<div class="input-group-addon">
+									<div class="input-group-text">
 										<i class="fa fa-calendar"></i>
 									</div>
-									<input type="text" class="form-control pull-right" id="periode_event">
+									<input type="text" class="form-control float-end" id="periode_event">
 								</div>
 
 								<div id="div_description">
 									<h5>Description :</h5>
 									<div class="form-group">
 										{{ form.description(class='form-control', placeholder='') }}
-										<p class="help-block">Exemple : Réservation pour formation, etc...</p>
+										<p class="form-text">Exemple : Réservation pour formation, etc...</p>
 									</div>
 								</div>
 
@@ -89,8 +82,8 @@
 				</div>
 
 				<div class="modal-footer">
-					<button type="button" class="btn btn-danger pull-left" id="del_event">Supprimer</button>
-					<button type="button" class="btn btn-default" data-dismiss="modal">Annuler</button>
+					<button type="button" class="btn btn-danger float-start" id="del_event">Supprimer</button>
+					<button type="button" class="btn btn-default" data-bs-dismiss="modal">Annuler</button>
 					<button type="button" class="btn btn-primary" id="save_event">Valider</button>
 				</div>
 			</div>
@@ -104,8 +97,8 @@
 			<div class="modal-content">
 
 		  		<div class="modal-header bg-light-blue">
-					<button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
 					<h4 class="modal-title" id="myModalLabel"><strong>Envoyer les réservations</strong></h4>
+					<button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Fermer"></button>
 		  		</div>
 
 		  		<div class="modal-body">
@@ -133,7 +126,7 @@
 				</div><!-- Fin modal body -->
 
 				<div class="modal-footer">
-					<button type="button" class="btn btn-danger" data-dismiss="modal">Annuler</button>
+					<button type="button" class="btn btn-danger" data-bs-dismiss="modal">Annuler</button>
 					<button type="button" class="btn btn-primary" id="confirmation">Valider</button>
 				</div>
 
@@ -148,8 +141,8 @@
 			<div class="modal-content">
 
 		  		<div class="modal-header bg-light-blue">
-					<button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
 					<h4 class="modal-title" id="myModalLabel"><strong>Annuler les modifications</strong></h4>
+					<button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Fermer"></button>
 		  		</div>
 
 		  		<div class="modal-body">
@@ -163,7 +156,7 @@
 		  		</div><!-- Fin modal body -->
 
 		  		<div class="modal-footer">
-					<button type="button" class="btn btn-default" data-dismiss="modal">Non, je veux les conserver</button>
+					<button type="button" class="btn btn-default" data-bs-dismiss="modal">Non, je veux les conserver</button>
 					<button type="button" class="btn btn-danger" id="confirmation_annulation">Oui, je veux les annuler</button>
 			  </div>
 
@@ -172,15 +165,15 @@
 	</div>
 
 	<!-- Légende -->
-	<div class="box box-solid">
-		<div class="box-header with-border">
-			<h3 class="box-title">Légende</h3>
+	<div class="card">
+		<div class="card-header">
+			<h3 class="card-title">Légende</h3>
 		</div>
-		<div class="box-body">
+		<div class="card-body">
 			<div class="row">
-					<div class="col-sm-4 col-md-4"><small class="label bg-orange">&nbsp;&nbsp;</small> Réservation en attente de validation</div>
-					<div class="col-sm-4 col-md-4"><small class="label bg-green">&nbsp;&nbsp;</small> Réservation traitée et validée</div>
-					<div class="col-sm-4 col-md-4"><small class="label bg-red disabled">&nbsp;&nbsp;</small> Ressource indisponible</div>
+					<div class="col-sm-4 col-md-4"><small class="badge bg-orange">&nbsp;&nbsp;</small> Réservation en attente de validation</div>
+					<div class="col-sm-4 col-md-4"><small class="badge bg-green">&nbsp;&nbsp;</small> Réservation traitée et validée</div>
+					<div class="col-sm-4 col-md-4"><small class="badge bg-red disabled">&nbsp;&nbsp;</small> Ressource indisponible</div>
 			</div>
 		</div>
 	</div>
@@ -192,9 +185,8 @@
 	{{ super() }}
 	<!-- Calendrier -->
 	<script src="{{ adminlte_find_resource('plugins/moment/moment.min.js', cdn='local', use_minified=False)}}"></script>
-	<script src="{{ adminlte_find_resource('plugins/fullcalendar/fullcalendar.min.js', cdn='local', use_minified=False)}}"></script>
-	<script src="{{ adminlte_find_resource('plugins/fullcalendar/locale/fr.js', cdn='local', use_minified=False)}}"></script>
-	<script src="{{ adminlte_find_resource('plugins/fullcalendar/scheduler.min.js', cdn='local', use_minified=False)}}"></script>
+	<script src="{{ adminlte_find_resource('plugins/fullcalendar/scheduler.global.min.js', cdn='local', use_minified=False) }}"></script>
+	<script src="{{ adminlte_find_resource('plugins/fullcalendar/locales/fr.global.min.js', cdn='local', use_minified=False) }}"></script>
 
 	<!-- daterangepicker -->
 	<script src="{{ adminlte_find_resource('plugins/daterangepicker/daterangepicker.js', cdn='local', use_minified=False)}}"></script>
@@ -268,15 +260,10 @@
 			};
 
 			function isOverlapping(id, start, end, resourceId){
-				var array = $('#calendrier_locations').fullCalendar('clientEvents');
-				for(i in array){
-					if(array[i]._id != id && array[i].resourceId == resourceId){
-						if((array[i].end > start) && (array[i].start < end)){
-							return true;
-						}
-					}
-				}
-				return false;
+				return calendrier.getEvents().some(function(event) {
+					var ressource = event.getResources()[0];
+					return event.id != id && ressource && ressource.id == resourceId && event.end > start && event.start < end;
+				});
 			};
 
 			function create_UUID(){
@@ -289,193 +276,164 @@
 				return uuid;
 			};
 
+			// Convertit un event du calendrier au format attendu par le serveur
 			function convert_event(event) {
-				new_event = {
-					title: event.title,
-					start: event.start.format('YYYY-MM-DD HH:mm:ss'),
-					end: event.end.format('YYYY-MM-DD HH:mm:ss'),
-					//allDay: event.allDay,
-					resourceId: event.resourceId,
-					nom_ressource: $("#calendrier_locations").fullCalendar("getResourceById", event.resourceId).title,
+				var ressource = event.getResources()[0];
+				var description = event.extendedProps.description;
+				return {
+					title: description ? ressource.title + " - " + description : ressource.title,
+					start: moment(event.start).format('YYYY-MM-DD HH:mm:ss'),
+					end: moment(event.end).format('YYYY-MM-DD HH:mm:ss'),
+					resourceId: ressource.id,
+					nom_ressource: ressource.title,
 					id: event.id,
-					partage: event.partage,
-					description: event.description,
+					partage: event.extendedProps.partage,
+					description: description,
 				};
-				if (new_event.description) {
-					new_event.title = new_event.nom_ressource + " - " + new_event.description;
-				} else {
-					new_event.title = new_event.nom_ressource
-				};
-				return new_event;
 			};
 
 			function modifier_event(event) {
-				event = convert_event(event);
+				var event_converti = convert_event(event);
+				event.setProp("title", event_converti.title);
 				if (event.id in dict_modifications) {
-					dict_modifications[event.id]["event"] = event;
+					dict_modifications[event.id]["event"] = event_converti;
 				} else {
-					dict_modifications[event.id] = {"etat": "modifier", "event": event};
+					dict_modifications[event.id] = {"etat": "modifier", "event": event_converti};
 				};
 				is_dirty();
-				return event;
 			};
 
-			function verifie_periode_saisie(start, end) {
+			function verifie_periode_saisie(start, end, silencieux) {
+				var alerte = function(texte) { if (!silencieux) { alert(texte); } };
+				start = moment(start);
+				end = moment(end);
 				var date_max = moment().add({{ GetParametre('LOCATIONS_PERIODE_SAISIE', dict_parametres) }}, 'M');
 				if(start > date_max || end > date_max){
-					alert("Cette période de réservation n'est pas ouverte !");
+					alerte("Cette période de réservation n'est pas ouverte !");
 					return false;
 				}
 				if ((start.format("HH:mm") < "{{ GetParametre('LOCATIONS_HEURE_MIN', dict_parametres) }}") || (start.format("HH:mm") > "{{ GetParametre('LOCATIONS_HEURE_MAX', dict_parametres) }}")) {
-					alert("L'heure de début doit être comprise entre {{ GetParametre('LOCATIONS_HEURE_MIN', dict_parametres) }} et {{ GetParametre('LOCATIONS_HEURE_MAX', dict_parametres) }}");
+					alerte("L'heure de début doit être comprise entre {{ GetParametre('LOCATIONS_HEURE_MIN', dict_parametres) }} et {{ GetParametre('LOCATIONS_HEURE_MAX', dict_parametres) }}");
 					return false;
 				}
 				if ((end.format("HH:mm") < "{{ GetParametre('LOCATIONS_HEURE_MIN', dict_parametres) }}") || (end.format("HH:mm") > "{{ GetParametre('LOCATIONS_HEURE_MAX', dict_parametres) }}")) {
-					alert("L'heure de fin doit être comprise entre {{ GetParametre('LOCATIONS_HEURE_MIN', dict_parametres) }} et {{ GetParametre('LOCATIONS_HEURE_MAX', dict_parametres) }}");
+					alerte("L'heure de fin doit être comprise entre {{ GetParametre('LOCATIONS_HEURE_MIN', dict_parametres) }} et {{ GetParametre('LOCATIONS_HEURE_MAX', dict_parametres) }}");
 					return false;
 				}
 				return true;
 			};
 
-			$('#calendrier_locations').fullCalendar({
+			var calendrier = new FullCalendar.Calendar(document.getElementById('calendrier_locations'), {
 				schedulerLicenseKey: 'GPL-My-Project-Is-Open-Source',
+				locale: 'fr',
 				selectable: true,
-				// eventOverlap: false,
 				aspectRatio: 2.5,
-				header: {
+				headerToolbar: {
 					left: 'prev,next today',
 					center: 'title',
-					right: 'timelineDay,timelineWeek,timelineMonth,agendaDay,listWeek'
+					right: 'resourceTimelineDay,resourceTimelineWeek,resourceTimelineMonth,resourceTimeGridDay,listWeek'
 				},
 				views: {
-					agendaDay: {
-						buttonText: 'Agenda',
-					}
+					resourceTimelineDay: { buttonText: 'Jour' },
+					resourceTimelineWeek: { buttonText: 'Semaine' },
+					resourceTimelineMonth: { buttonText: 'Mois' },
+					resourceTimeGridDay: { buttonText: 'Agenda' },
+					listWeek: { buttonText: 'Mon planning' },
 				},
-				defaultView: 'timelineDay',
+				initialView: 'resourceTimelineDay',
 				nowIndicator: true,
 				weekNumbers: true,
 				editable: true,
 				droppable: true,
-				resourceLabelText: 'Ressources',
+				resourceAreaHeaderContent: 'Ressources',
 				resourceAreaWidth: '25%',
 				resourceGroupField: 'groupId',
-				minTime: "{{ GetParametre('LOCATIONS_HEURE_MIN', dict_parametres) }}:00",
-				maxTime: "{{ GetParametre('LOCATIONS_HEURE_MAX', dict_parametres) }}:00",
+				resourceOrder: 'groupId,title',
+				slotMinTime: "{{ GetParametre('LOCATIONS_HEURE_MIN', dict_parametres) }}:00",
+				slotMaxTime: "{{ GetParametre('LOCATIONS_HEURE_MAX', dict_parametres) }}:00",
 				resources: "{{ url_for('get_produits') }}",
 				events: {
 					url: "{{ url_for('get_locations', idfamille=current_user.IDfamille) }}",
 					success: function (content) {
 						// Enleve les events supprimes
-						var new_content = [];
-						content.forEach(function(event) {
-							if(event.id in dict_modifications){
-								if(dict_modifications[event.id]["etat"] !== "supprimer") {
-									new_content.push(event);
-								};
-							} else {
-								new_content.push(event);
-							};
+						return content.filter(function(event) {
+							return !(event.id in dict_modifications && dict_modifications[event.id]["etat"] === "supprimer");
 						});
-						return new_content;
 					},
 				},
 				eventAllow: function(dropInfo, draggedEvent) {
-					if(draggedEvent.start < moment() || draggedEvent.end < moment()) {
+					return dropInfo.start >= new Date() && verifie_periode_saisie(dropInfo.start, dropInfo.end, true);
+				},
+				eventDrop: function(info) { // called when an event (already on the calendar) is moved
+					modifier_event(info.event);
+				},
+				select: function(info) {
+					var ressource = info.resource;
+					if (!ressource) {
 						return false;
 					};
-					if(verifie_periode_saisie(draggedEvent.start, draggedEvent.end) == false) {
-						return false;
-					};
-					return true;
-				},
-				eventDrop: function(event) { // called when an event (already on the calendar) is moved
-					var resource = $("#calendrier_locations").fullCalendar("getResourceById", event.resourceId);
-					event.title = resource.title;
-					if (event.description) {
-						event.title += " - " + event.description;
-					}
-					$('#calendrier_locations').fullCalendar('updateEvent', event);
-					modifier_event(event);
-				},
-				select: function(start, end, allDay, view, resource) {
-					if(start < moment() || end < moment()){
+					if(info.start < new Date()){
 						alert("Vous ne pouvez pas enregistrer une location passée !");
 						return false
 					};
-					if(verifie_periode_saisie(start, end) == false) {
+					if(verifie_periode_saisie(info.start, info.end) == false) {
 						return false
 					}
-					if(isOverlapping(null, start, end, resource.id)) {
+					if(isOverlapping(null, info.start, info.end, ressource.id)) {
 						alert("Attention, l'événement que vous essayez de créer chevauche un autre événement !");
 						return false
 					};
-					new_event = {
-						title: resource.title,
-						start: start,
-						end: end,
-						allDay: allDay,
-						resourceId: resource.id,
+					var new_event = calendrier.addEvent({
+						title: ressource.title,
+						start: info.start,
+						end: info.end,
+						allDay: false,
+						resourceId: ressource.id,
 						overlap: false,
 						color: "orange",
 						id: create_UUID(),
 						partage: 0,
 						description: "",
-					};
-					$("#calendrier_locations").fullCalendar('renderEvent',
-						new_event,
-						true
-					);
-					$('#calendrier_locations').fullCalendar('unselect');
+					});
+					calendrier.unselect();
 					dict_modifications[new_event.id] = {"etat": "ajouter", "event": convert_event(new_event)};
 					is_dirty();
 				},
-				eventClick: function(event, jsEvent, view) {
-					if(event.editable === false){
+				eventClick: function(info) {
+					var event = info.event;
+					if(event.startEditable === false){
 						alert("Vous ne pouvez pas modifier cette location !");
 						return false;
 					};
-					var resource = $("#calendrier_locations").fullCalendar("getResourceById", event.resourceId);
-					$('#produit_event').html(resource.groupId + ' - ' + resource.title);
-					$("#periode_event").data('daterangepicker').setStartDate(event.start);
-					$("#periode_event").data('daterangepicker').setEndDate(event.end);
-					$('#description').val(event.description);
-					if(dict_produits[resource.id] === 1) {
-						$("#div_partage").show();
-					} else {
-						$("#div_partage").hide();
-					}
-					if(event.partage === 1) {
-						$("#check_partage").iCheck("check");
-					} else {
-						$("#check_partage").iCheck("uncheck");
-					};
+					var ressource = event.getResources()[0];
+					$('#produit_event').text(ressource.extendedProps.groupId + ' - ' + ressource.title);
+					$("#periode_event").data('daterangepicker').setStartDate(moment(event.start));
+					$("#periode_event").data('daterangepicker').setEndDate(moment(event.end));
+					$('#description').val(event.extendedProps.description);
+					$("#div_partage").toggle(dict_produits[ressource.id] === 1);
+					$("#check_partage").prop("checked", event.extendedProps.partage === 1);
 					event_edit = event;
-					$('#modal_event').modal();
+					$('#modal_event').modal('show');
 				},
-				eventResize: function (event, delta, revertFunc) {
-					modifier_event(event);
+				eventResize: function (info) {
+					modifier_event(info.event);
 				},
 				eventOverlap: function(stillEvent, movingEvent) {
 					return stillEvent.allDay && movingEvent.allDay;
 				},
 			});
+			calendrier.render();
 
 			// Modification d'un event avec dialog
-			$('button#save_event').bind('click', function() {
+			$('button#save_event').on('click', function() {
 				// Récupération de la période d'application
-				var debut = $('#periode_event').data('daterangepicker').startDate;
-				var fin = $('#periode_event').data('daterangepicker').endDate;
+				var debut = moment($('#periode_event').data('daterangepicker').startDate).second(0).millisecond(0);
+				var fin = moment($('#periode_event').data('daterangepicker').endDate).second(0).millisecond(0);
 
-				// Récupération de la description
+				// Récupération de la description et du partage
 				var description = $('#description').val();
+				var partage = $('#check_partage').prop('checked') ? 1 : 0;
 
-				// Récupération du partage
-				if($('#check_partage').iCheck('update')[0].checked === true) {
-					var partage = 1;
-				} else {
-					var partage = 0;
-				}
 				if(debut < moment() || fin < moment()){
 					alert("Vous ne pouvez pas enregistrer une location passée !");
 					return false
@@ -483,32 +441,29 @@
 				if(verifie_periode_saisie(debut, fin) == false) {
 					return false;
 				};
-				if(isOverlapping(event_edit._id, debut, fin, event_edit.resourceId)) {
+				if(isOverlapping(event_edit.id, debut.toDate(), fin.toDate(), event_edit.getResources()[0].id)) {
 					alert("L'événement que vous essayez de modifier chevauche un autre événement !");
 					return false
 				};
-				if((event_edit.description != description || event_edit.partage != partage || event_edit.start.format('YYYY-MM-DD HH:mm:ss') != debut.format('YYYY-MM-DD HH:mm:ss')) || (event_edit.end.format('YYYY-MM-DD HH:mm:ss') != fin.format('YYYY-MM-DD HH:mm:ss'))) {
-					event_edit.partage = partage;
-					event_edit.description = description;
-					var event_temp = modifier_event(event_edit);
-					event_edit.start = debut;
-					event_edit.end = fin;
-					event_edit.title = event_temp.title;
-					$('#calendrier_locations').fullCalendar('updateEvent', event_edit);
+				if(event_edit.extendedProps.description != description || event_edit.extendedProps.partage != partage || !moment(event_edit.start).isSame(debut) || !moment(event_edit.end).isSame(fin)) {
+					event_edit.setExtendedProp("partage", partage);
+					event_edit.setExtendedProp("description", description);
+					event_edit.setDates(debut.toDate(), fin.toDate());
+					modifier_event(event_edit);
 				};
 				$('#modal_event').modal('hide');
 			});
 
 			// Suppression d'un event depuis le dialog
-			$('button#del_event').bind('click', function() {
-				var event = $('#calendrier_locations').fullCalendar("removeEvents", event_edit._id);
+			$('button#del_event').on('click', function() {
 				dict_modifications[event_edit.id] = {"etat": "supprimer", "event": convert_event(event_edit)};
+				event_edit.remove();
 				$('#modal_event').modal('hide');
 				is_dirty();
 			});
 
 			// Bouton Annuler
-			$('button#annuler,a[id!="imprimer"]').bind('click', function(event) {
+			$('button#annuler,a[href][id!="imprimer"]').on('click', function(event) {
 				var href = $(this).attr('href');
 				if(Object.keys(dict_modifications).length > 0) {
 					$('#modal_annulation').modal('show');
@@ -519,7 +474,7 @@
 			});
 
 			// Confirmation de l'annulation des modifications
-			$('button#confirmation_annulation').bind('click', function() {
+			$('button#confirmation_annulation').on('click', function() {
 				location.href = "{{ url_for('locations') }}"
 			});
 
@@ -559,7 +514,7 @@
 			});
 
 			// Bouton Confirmer Envoi demande
-			$('button#confirmation').bind('click', function() {
+			$('button#confirmation').on('click', function() {
 				$.ajax({
 					type: 'POST',
 					dataType: "json",

@@ -7,8 +7,6 @@
 {% block head %}
 	{{ super() }}
 	<link rel="shortcut icon" href="{{ url_for('static', filename='img/favicon.ico') }}">
-	<!-- iCheck -->
-	<link href="{{ adminlte_find_resource('plugins/iCheck/all.css', cdn='local', use_minified=False) }}" rel="stylesheet" type="text/css">
 	
 	{# Affichage de l'image de fond #}
 	{% set IMAGE_FOND = GetParametre("IMAGE_FOND", dict_parametres) %}
@@ -18,7 +16,7 @@
 	
 	<style type="text/css" media="screen">
 	
-		html, body {
+		html {
 			background-size: cover;
 			background: center fixed;
 			background-image:url({{ url_for('static', filename="fonds/" + IMAGE_FOND) }});
@@ -32,22 +30,6 @@
 		}
 		
 	
-.login-footer {
-	position: fixed;
-    bottom: 0;
-    width: 100%;
-	display: block;
-	background-color: #222d32;
-    padding: 15px;
-	color: #fff;
-	font-size: 15px;
-    border-top: 1px solid #d2d6de;
-    -webkit-transition: -webkit-transform .3s ease-in-out,margin .3s ease-in-out;
-    -moz-transition: -moz-transform .3s ease-in-out,margin .3s ease-in-out;
-    -o-transition: -o-transform .3s ease-in-out,margin .3s ease-in-out;
-    transition: transform .3s ease-in-out,margin .3s ease-in-out;
-    z-index: 820;
-	}
 	
 	
 	</style>
@@ -77,13 +59,13 @@
 			{# Render the login form. #}
 			<form action="{{ url_for('login') }}" method="post">
 				{{ form.csrf_token }}
-				<div class="form-group has-feedback">
+				<div class="form-group position-relative">
 					{{ form.identifiant(class='form-control', placeholder='Identifiant', type='text', required='true') }}
-					<span class="glyphicon glyphicon-user form-control-feedback"></span>
+					<span class="form-control-feedback"><i class="fa fa-user"></i></span>
 				</div>
-				<div class="form-group has-feedback">
+				<div class="form-group position-relative">
 					{{ form.password(class='form-control', placeholder='Mot de passe', type='password', required='true') }}
-					<span class="glyphicon glyphicon-lock form-control-feedback"></span>
+					<span class="form-control-feedback"><i class="fa fa-lock"></i></span>
 				</div>
 				{% if form.recaptcha %}
 					<div class="form-group">
@@ -95,14 +77,14 @@
 					<div class="form-group">
 						{{ captcha() }}
 					</div>
-					<div class="form-group has-feedback">
+					<div class="form-group position-relative">
 						{{ form.captcha(class="form-control", placeholder='Code de sécurité (5 chiffres)', required='true', autocomplete="off") }}
 						<span class="form-control-feedback"><i class="fa fa-shield"></i></span>
 					</div>
 				{% endif %}
 				<div class="row">
-					<div class="col-xs-8">
-						<div class="checkbox icheck">
+					<div class="col-8">
+						<div class="checkbox">
 							{% if GetParametre("MDP_AUTORISER_REINITIALISATION", dict_parametres) == 'True' %}
 								<label>
 									<a href="{{ url_for('lost_password') }}">Mot de passe oublié ?</a>
@@ -111,8 +93,8 @@
 						</div>
 					</div>
 					<!-- /.col -->
-					<div class="col-xs-4">
-						<button type="submit" class="btn btn-primary btn-block btn-flat">Valider</button>
+					<div class="col-4">
+						<button type="submit" class="btn btn-primary w-100 rounded-0">Valider</button>
 					</div>
 					<!-- /.col -->
 				</div>
@@ -124,7 +106,7 @@
 
 <footer class="login-footer">
 
-	<div class="pull-right hidden-xs">
+	<div class="float-end d-none d-sm-block">
 		{% block version %}
 		<b><a href="https://connecthys.com" title="Connecthys, le portail internet de Noethys">Connecthys</a></b> {{ config["VERSION_APPLICATION"] }}
 		{% endblock %}
@@ -139,15 +121,4 @@
 
 {% block scripts %}
 	{{ super() }}
-	<!-- iCheck -->
-	<script src="{{ adminlte_find_resource('plugins/iCheck/icheck.min.js', cdn='local', use_minified=False)}}"></script>
-	<script>
-	  $(function () {
-		$('input').iCheck({
-		  checkboxClass: 'icheckbox_square-blue',
-		  radioClass: 'iradio_square-blue',
-		  increaseArea: '20%' // optional
-		});
-	  });
-	</script>
 {%- endblock scripts %}

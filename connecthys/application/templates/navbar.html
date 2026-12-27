@@ -1,52 +1,45 @@
 {% block navbar %}
 	
 	<!-- Sidebar toggle button-->
-	<a href="#" class="sidebar-toggle" data-toggle="offcanvas" role="button">
-	  <span class="sr-only">Toggle navigation</span>
-	  <span class="icon-bar"></span>
-	  <span class="icon-bar"></span>
-	  <span class="icon-bar"></span>
-	</a>
-	
-	<div class="navbar-custom-menu">
-	  <ul class="nav navbar-nav">
-	  
-		<!-- User Account: style can be found in dropdown.less -->
-		<li class="dropdown user user-menu">
-		  <a href="#" class="dropdown-toggle" data-toggle="dropdown">
-			  <img src="{{ url_for('static', filename=current_user.get_image()) }}" class="user-image" alt="User Image">
-			  <span class="hidden-xs">{{ current_user.GetNom() }}</span>
-			<span>{{ current_user.full_name }} <i class="caret"></i></span>
-		  </a>
-		  <ul class="dropdown-menu">
-
-			<!-- User image -->
-			<li class="user-header">
-			  <img src="{{ url_for('static', filename=current_user.get_image()) }}" class="img-circle" alt="User Image" />
-			  <p>
-				{{ current_user.GetNom() }}
-				{% if current_user.role == "famille" %}
-					<small>Famille</small>
-				{% endif %}
-				{% if current_user.role == "utilisateur" %}
-					<small>Administrateur</small>
-				{% endif %}
-			  </p>
-			</li>
-
-			<!-- Menu Footer-->
-			<li class="user-footer">
-				<div class="pull-left">
-					<a href="{{ url_for('compte') }}" class="btn btn-default btn-flat">Gestion du compte</a>
-				</div>
-				<div class="pull-right">
-					<a href="{{ url_for('logout') }}" style="width:100%;" class="btn btn-default btn-flat">Se déconnecter</a>
-				</div>
-			</li>
-
-		  </ul>
+	<ul class="navbar-nav">
+		<li class="nav-item">
+			<a href="#" class="nav-link sidebar-toggle" data-lte-toggle="sidebar" role="button" aria-label="Afficher ou masquer le menu"><i class="fa fa-bars"></i></a>
 		</li>
-		
-	  </ul>
-	</div>
+	</ul>
+
+	<!-- Nom du portail (le menu latéral est masqué sur mobile) -->
+	<div class="titre-mobile d-md-none mx-auto">{{ GetParametre("ACCUEIL_TITRE", dict_parametres)|safe }}</div>
+
+	<ul class="navbar-nav ms-md-auto">
+		<!-- User Account -->
+		<li class="nav-item dropdown user-menu">
+			<a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown" role="button" aria-expanded="false">
+				<img src="{{ url_for('static', filename=current_user.get_image()) }}" class="user-image rounded-circle" alt="">
+				<span class="d-none d-sm-inline">{{ current_user.GetNom() }}</span>
+			</a>
+			<ul class="dropdown-menu dropdown-menu-end">
+
+				<!-- User image -->
+				<li class="user-header">
+					<img src="{{ url_for('static', filename=current_user.get_image()) }}" class="rounded-circle" alt="">
+					<p>
+						{{ current_user.GetNom() }}
+						{% if current_user.role == "famille" %}
+							<small>Famille</small>
+						{% endif %}
+						{% if current_user.role == "utilisateur" %}
+							<small>Administrateur</small>
+						{% endif %}
+					</p>
+				</li>
+
+				<!-- Menu Footer-->
+				<li class="user-footer">
+					<a href="{{ url_for('compte') }}" class="btn btn-default rounded-0">Gestion du compte</a>
+					<a href="{{ url_for('logout') }}" class="btn btn-default rounded-0 float-end">Se déconnecter</a>
+				</li>
+
+			</ul>
+		</li>
+	</ul>
 {%- endblock navbar %}

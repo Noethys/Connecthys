@@ -22,7 +22,7 @@
   
 
 {% for individu in liste_individus %}
-<div class="box box-widget widget-user-2">
+<div class="card widget-user-2">
 	
 	<!-- Définit une couleur au hasard pour l'individu -->
 	{% set couleur = individu.couleur %}
@@ -30,7 +30,7 @@
 	<!-- Nom de l'individu -->
 	<div class="widget-user-header bg-{{ couleur }}">
 		<div class="widget-user-image">
-			<img class="img-circle" src="{{ url_for('static', filename=individu.get_image()) }}" alt="User Avatar">
+			<img class="rounded-circle" src="{{ url_for('static', filename=individu.get_image()) }}" alt="User Avatar">
 		</div>
 		<h3 class="widget-user-username">{{ individu.GetRenseignement("prenom") or individu.GetRenseignement("nom") }}</h3>
 		<h5 class="widget-user-desc">{{ individu.get_date_naiss() }}&nbsp;</h5>
@@ -38,8 +38,8 @@
 	
 	<!-- Liste des inscriptions -->
 	{% if individu.inscriptions|length > 0 %}
-		<div class="box-footer no-padding">
-			<table class="table table-bordered table-striped no-margin">
+		<div class="card-footer p-0">
+			<table class="table table-bordered table-striped m-0">
 				<tbody>
 					<tr>
 						<th><center>Activité</center></th>
@@ -57,14 +57,14 @@
 		</div>
 		
 	{% else %}
-		<div class="box-footer">
+		<div class="card-footer">
 			<p>Aucune inscription</p>
 		</div>
 	{% endif %}
 		
 	{% if HasActivitesDisponiblesPourInscriptions(liste_activites) == True %}
-	<div class="box-footer no-margin">
-		<span class="pull-right"><a href="#" id="demander_inscription" data-toggle="modal" data-target="#modal_demander_inscription" data-idindividu="{{ individu.IDindividu }}" class="btn btn-primary btn-xs" title="Inscrire {{ individu.GetRenseignement("prenom") }} à une activité"><i class="fa fa-pencil"></i> Inscrire à une activité</a></span>
+	<div class="card-footer m-0">
+		<span class="float-end"><a href="#" id="demander_inscription" data-bs-toggle="modal" data-bs-target="#modal_demander_inscription" data-idindividu="{{ individu.IDindividu }}" class="btn btn-primary btn-xs" title="Inscrire {{ individu.GetRenseignement("prenom") }} à une activité"><i class="fa fa-pencil"></i> Inscrire à une activité</a></span>
 	</div>
 	{% endif %}
 
@@ -79,8 +79,8 @@
 	<div class="modal-content">
 		
 	  <div class="modal-header bg-light-blue">
-		<button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
 		<h4 class="modal-title" id="myModalLabel"><strong>Demander une inscription</strong></h4>
+		<button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Fermer"></button>
 	  </div>
 	  
 	  <div class="modal-body">
@@ -116,7 +116,7 @@
 	  </div><!-- Fin modal body -->
 	  
 	  <div class="modal-footer">
-			<button type="button" class="btn btn-default" data-dismiss="modal">Annuler</button>
+			<button type="button" class="btn btn-default" data-bs-dismiss="modal">Annuler</button>
 			<button type="button" class="btn btn-primary" id="envoyer">Valider</button>
 	  </div>
 
@@ -152,7 +152,7 @@
 		// Validation de l'envoi de la demande d'inscription
 		$SCRIPT_ROOT = {{ request.script_root|tojson|safe }};
 		$(function() {
-			$('button#envoyer').bind('click', function() {
+			$('button#envoyer').on('click', function() {
 			
 				// Envoie les données au serveur
 				$.getJSON($SCRIPT_ROOT + '/envoyer_demande_inscription', {

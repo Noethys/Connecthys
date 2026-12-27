@@ -6,8 +6,8 @@
 		<div class="modal-content">
 			
 		  <div class="modal-header bg-light-blue">
-			<button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
 			<h4 class="modal-title" id="myModalLabel"><strong>{{ titre }}</strong></h4>
+			<button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Fermer"></button>
 		  </div>
 		  
 		  <div class="modal-body">
@@ -19,7 +19,7 @@
 			<!-- Box sélection destinataire -->
 			<h4>Comment souhaitez-vous recevoir ce document ?</h4>
 			<div class="form-group">
-			<table class="table table-condensed">
+			<table class="table table-sm">
 				{% if GetParametre('RECEVOIR_DOCUMENT_EMAIL', dict_parametres) == 'True' %}
 				<tr>
 					<td><input type="radio" name="methode_envoi" value="email" class="minimal" checked></td>
@@ -55,8 +55,8 @@
 		  </div><!-- Fin modal body -->
 		  
 		  <div class="modal-footer">
-			<button type="button" class="btn btn-default" data-dismiss="modal">Annuler</button>
-			<button type="button" class="btn btn-primary" id="envoyer" data-dismiss="modal">Valider</button>
+			<button type="button" class="btn btn-default" data-bs-dismiss="modal">Annuler</button>
+			<button type="button" class="btn btn-primary" id="envoyer" data-bs-dismiss="modal">Valider</button>
 		  </div>
 
 		</div>
@@ -85,7 +85,7 @@
 		// Validation de l'envoi de la facture
 		$SCRIPT_ROOT = {{ request.script_root|tojson|safe }};
 		$(function() {
-			$('button#envoyer').bind('click', function() {
+			$('button#envoyer').on('click', function() {
 				$.ajax({
 				  type: 'GET',
 				  dataType: "json",

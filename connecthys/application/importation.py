@@ -19,23 +19,22 @@ else :
     PREFIXE_TABLES = app.config["PREFIXE_TABLES"] + "_"
 
         
-from sqlalchemy import create_engine, MetaData, Table, func
+from sqlalchemy import create_engine, MetaData, func, text
 from sqlalchemy.orm import sessionmaker
-from sqlalchemy.ext.declarative import declarative_base
 
 from cryptage import IMPORT_AES, DecrypterFichier
 
 
 def make_session(connection_string):
-    engine = create_engine(connection_string, echo=False, convert_unicode=True)
+    engine = create_engine(connection_string, echo=False)
     Session = sessionmaker(bind=engine,autocommit=False)
     return Session(), engine
 
-def quick_mapper(table):
-    Base = declarative_base()
-    class GenericMapper(Base):
-        __table__ = table
-    return GenericMapper
+def charger_table(nom_table, metadata, engine):
+    """ Charge la structure d'une table (compatible avec toutes les versions de SQLAlchemy) """
+    if nom_table not in metadata.tables:
+        metadata.reflect(bind=engine, only=[nom_table])
+    return metadata.tables[nom_table]
 
 def Importation(secret=0):
     """ Importation des données depuis le serveur """
@@ -88,10 +87,10 @@ def Importation(secret=0):
         
     # Ouvertures des bases
     source, sengine = make_session(from_db)
-    smeta = MetaData(bind=sengine)
+    smeta = MetaData()
     destination = db.session
     dengine = db.engine
-    dmeta = MetaData(bind=dengine)
+    dmeta = MetaData()
     
     # Traitement de la table des paramètres
     #app.logger.debug("Traitement de la table parametres...")
@@ -188,11 +187,11 @@ def Importation(secret=0):
         for action in liste_actions_source :
             
             # Update
-            table_actions_destination = Table('%sportail_actions' % PREFIXE_TABLES, dmeta, autoload=True)
+            table_actions_destination = charger_table('%sportail_actions' % PREFIXE_TABLES, dmeta, dengine)
             u = table_actions_destination.update()
             u = u.values({"etat" : action.etat, "traitement_date" : action.traitement_date, "reponse" : action.reponse})
             u = u.where(table_actions_destination.c.ref_unique == action.ref_unique)
-            dengine.execute(u)
+            destination.execute(u)
         
     destination.commit()
     
@@ -200,7 +199,8 @@ def Importation(secret=0):
     for nom_table in tables:
         if nom_table in tables_modifiees_synchro :
             try :
-                dengine.execute("DROP TABLE %s" % "%sportail_%s" % (PREFIXE_TABLES, nom_table))
+                with dengine.begin() as connexion:
+                    connexion.execute(text("DROP TABLE %sportail_%s" % (PREFIXE_TABLES, nom_table)))
             except :
                 pass
             
@@ -219,29 +219,24 @@ def Importation(secret=0):
         ]
     
     if "mysql" in to_db :
-        dengine.execute("SET foreign_key_checks = 0;")
-        dengine.execute("ALTER TABLE %sportail_elements MODIFY COLUMN texte_html LONGTEXT;" % PREFIXE_TABLES)
+        destination.execute(text("SET foreign_key_checks = 0;"))
+        destination.execute(text("ALTER TABLE %sportail_elements MODIFY COLUMN texte_html LONGTEXT;" % PREFIXE_TABLES))
     
     for nom_table in tables:
         if nom_table in tables_modifiees_synchro:
-            dtable = Table("%sportail_%s" % (PREFIXE_TABLES, nom_table), dmeta, autoload=True)
-            stable = Table("portail_%s" % nom_table, smeta, autoload=True)
-            NewRecord = quick_mapper(stable)
+            dtable = charger_table("%sportail_%s" % (PREFIXE_TABLES, nom_table), dmeta, dengine)
+            stable = charger_table("portail_%s" % nom_table, smeta, sengine)
             columns = list(stable.columns.keys())
-            data = source.query(stable).all()
-            listeDonnees = []
-            for record in data :
-                data = dict([(str(column), getattr(record, column)) for column in columns])
-                listeDonnees.append(data)
+            listeDonnees = [dict(zip(columns, record)) for record in source.execute(stable.select())]
 
             if len(listeDonnees) > 0 :
-                dengine.execute(dtable.insert(), listeDonnees)
-    
-    # Commit de l'importation des tables
-    destination.commit()
+                destination.execute(dtable.insert(), listeDonnees)
     
     if "mysql" in to_db :
-        dengine.execute("SET foreign_key_checks = 1;")
+        destination.execute(text("SET foreign_key_checks = 1;"))
+
+    # Commit de l'importation des tables
+    destination.commit()
     
     # Fermeture et suppression de la base d'import
     source.close()

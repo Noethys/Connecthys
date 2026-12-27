@@ -20,7 +20,7 @@ from itsdangerous import URLSafeTimedSerializer
 from flask_wtf.csrf import CSRFError
 from application import app, login_manager, db, mail, csrf, captcha
 from application import models, forms, utils, updater, exemples
-from sqlalchemy import or_
+from sqlalchemy import or_, text
 from eopayment import Payment
 from operator import itemgetter
 import six, re
@@ -191,13 +191,13 @@ def cleardb(secret=0):
         app.logger.debug("Effacement de la base...")
         to_db = app.config['SQLALCHEMY_DATABASE_URI']
         if "mysql" in to_db:
-            db.engine.execute("SET foreign_key_checks = 0;")
+            db.session.execute(text("SET foreign_key_checks = 0;"))
         for table in reversed(db.metadata.sorted_tables):
             app.logger.debug("Effacement de la table %s", table)
             db.session.execute(table.delete())
-        db.session.commit()
         if "mysql" in to_db:
-            db.engine.execute("SET foreign_key_checks = 1;")
+            db.session.execute(text("SET foreign_key_checks = 1;"))
+        db.session.commit()
         app.logger.debug("Effacement de la base fini.")
         dict_resultat = {"resultat": "ok"}
 
@@ -944,7 +944,7 @@ def retour_paiement_success():
 @app.route('/fix_doublons', methods=['GET', 'POST'])
 def fix_doublons():
     app.logger.debug("Suppression des doublons dans les actions...")
-    resultats = db.session.execute("select count(*) as nbre_doublons, IDpaiement, min(IDaction) from portail_actions where IDpaiement is not null group by IDpaiement having count(*) > 1;")
+    resultats = db.session.execute(text("select count(*) as nbre_doublons, IDpaiement, min(IDaction) from portail_actions where IDpaiement is not null group by IDpaiement having count(*) > 1;"))
     for index, (nbre_doublons, IDpaiement, IDaction) in enumerate(resultats, 1):
         app.logger.debug("index=%d IDpaiement=%d min(IDaction)=%d" % (index, IDpaiement, IDaction))
         models.Action.query.filter_by(IDpaiement=IDpaiement, etat="attente").filter(models.Action.IDaction!=IDaction).update({models.Action.etat: "validation"})
@@ -1277,8 +1277,8 @@ def get_locations(idfamille=None):
         start = datetime.datetime.strptime(request.args['start'], '%Y-%m-%d')
         end = datetime.datetime.strptime(request.args['end'], '%Y-%m-%d')
     else:
-        start = datetime.datetime.strptime(request.args['start'], '%Y-%m-%dT%H:%M:%S')
-        end = datetime.datetime.strptime(request.args['end'], '%Y-%m-%dT%H:%M:%S')
+        start = datetime.datetime.strptime(request.args['start'][:19], '%Y-%m-%dT%H:%M:%S')
+        end = datetime.datetime.strptime(request.args['end'][:19], '%Y-%m-%dT%H:%M:%S')
 
     # Récupération des paramètres
     dict_parametres = models.GetDictParametres()
@@ -1341,7 +1341,7 @@ def get_locations(idfamille=None):
             dictEvent["editable"] = False
             dictEvent["backgroundColor"] = "#f29da6"
             if dict_parametres.get("LOCATIONS_AFFICHER_AUTRES_LOUEURS", False) != 'True':
-                dictEvent["rendering"] = 'background'
+                dictEvent["display"] = 'background'
 
         valide = True
         if str(location.IDlocation) in dict_reservations:
@@ -2185,6 +2185,8 @@ def envoyer_modification_renseignements():
         for champ, valeur in dict_champs_modifies.items():
             if champ == "adresse_auto" and valeur == 0 :
                 valeur = None
+            if isinstance(valeur, int) :
+                valeur = six.text_type(valeur)
             valeur = utils.CallFonction("CrypteChaine", valeur)
             renseignement = models.Renseignement(champ=champ, valeur=valeur, IDaction=action.IDaction)
             db.session.add(renseignement)
@@ -2381,8 +2383,8 @@ def page_perso(num_page=0):
 @login_required
 def get_events_calendrier(idbloc=None):
     try :
-        start = request.args['start']
-        end = request.args['end']
+        start = request.args['start'][:10]
+        end = request.args['end'][:10]
         start = datetime.datetime.strptime("%s 00:00" % start, '%Y-%m-%d %H:%M')
         end = datetime.datetime.strptime("%s 23:59" % end, '%Y-%m-%d %H:%M')
         liste_elements = models.Element.query.filter(models.Element.categorie=="bloc_calendrier", models.Element.IDbloc==idbloc, models.Element.date_debut <= end, models.Element.date_fin >= start).all()

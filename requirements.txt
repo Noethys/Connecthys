@@ -8,6 +8,10 @@ flask-wtf
 flask-login
 flask-mail
 flask-debugtoolbar
-flask-sessionstore
+flask-session; python_version >= "3.8"
+flask-sessionstore; python_version < "3.8"
 flask-session-captcha
-flask-uploads
+flask-reuploaded
+flask-talisman
+eopayment
+six

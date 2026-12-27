@@ -71,8 +71,8 @@ def CreationDB():
             url = temp[0] + "//" + temp[2]
             nom_db = temp[3].split("?")[0]
             engine = sqlalchemy.create_engine(url)
-            engine.execute("CREATE DATABASE IF NOT EXISTS %s;" % nom_db)
-            engine.execute("USE %s;" % nom_db) 
+            with engine.begin() as connexion:
+                connexion.execute(sqlalchemy.text("CREATE DATABASE IF NOT EXISTS %s;" % nom_db))
             engine.dispose()
 
         app.logger.info("Creation des tables des donnees...")
@@ -121,7 +121,7 @@ def UpgradeDB():
             # Si la revision n'existe pas
             if "Can't locate revision" in str(err) :
                 app.logger.info("Suppression table alembic_version...")
-                result = db.session.execute("DROP TABLE IF EXISTS alembic_version;")
+                result = db.session.execute(sqlalchemy.text("DROP TABLE IF EXISTS alembic_version;"))
                 app.logger.info("Suppression du repertoire migrations...")
                 shutil.rmtree(REP_MIGRATIONS)
                 flask_migrate.init(directory=REP_MIGRATIONS)
@@ -149,7 +149,7 @@ def RepairDB():
         else:
             # Suppression de la table alembic et du répertoire des versions
             app.logger.info("Suppression table alembic_version...")
-            result = db.session.execute("DROP TABLE IF EXISTS alembic_version;")
+            result = db.session.execute(sqlalchemy.text("DROP TABLE IF EXISTS alembic_version;"))
             app.logger.info("Suppression du repertoire migrations...")
             shutil.rmtree(REP_MIGRATIONS)
             flask_migrate.init(directory=REP_MIGRATIONS)

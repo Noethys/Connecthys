@@ -11,18 +11,18 @@
 			</h4>
 		{% endif %}
 		
-		<ul class="timeline">
+		<div class="timeline">
 		
 			{% for date in historique["liste_dates"] %}
 
 				<!-- timeline time label -->
-				<li class="time-label">
+				<div class="time-label">
 					<span class="bg-blue">{{ date }}</span>
-				</li>
+				</div>
 			
 				{% for action in historique["dict_actions"][date] %}
-				<li>
-					<i class="fa fa-envelope bg-{% if action.etat == 'attente' %}orange{% endif %}{% if action.etat == 'ok' %}green{% endif %}{% if action.etat == 'suppression' %}red{% endif %}"></i>
+				<div>
+					<i class="timeline-icon fa fa-envelope bg-{% if action.etat == 'attente' %}orange{% endif %}{% if action.etat == 'ok' %}green{% endif %}{% if action.etat == 'suppression' %}red{% endif %}"></i>
 					<div class="timeline-item">
 						<span class="time"><i class="fa fa-clock-o"></i> {{ DateDTEnHeureFr(action.horodatage) }}</span>
 						<h3 class="timeline-header">
@@ -35,7 +35,7 @@
 						<div class="timeline-footer">
 						
 							{% if action.categorie in ("reservations", "renseignements", "locations") %}
-								<span class="pull-right"><a href="#" id="detail_action" data-toggle="modal" data-target="#modal_detail_demande" data-idaction="{{ action.IDaction }}" data-categorie="{{ action.categorie }}" data-description="{{ action.description }}" class="btn btn-default btn-xs" title="Afficher le détail de cette demande">Détail</a></span>
+								<span class="float-end"><a href="#" id="detail_action" data-bs-toggle="modal" data-bs-target="#modal_detail_demande" data-idaction="{{ action.IDaction }}" data-categorie="{{ action.categorie }}" data-description="{{ action.description }}" class="btn btn-default btn-xs" title="Afficher le détail de cette demande">Détail</a></span>
 							{% endif %}
 							
 							{% if action.etat == "attente" %}
@@ -44,11 +44,11 @@
 								{% else %}
 								
 									{% if action.categorie in ("reservations", "renseignements", "locations") %}
-										<span class="pull-right">&nbsp;&nbsp;</span>
+										<span class="float-end">&nbsp;&nbsp;</span>
 									{% endif %}
 
 									{% if action.categorie not in ("reglements",) %}
-										<span class="pull-right"><a href="#" id="supprimer_action" data-toggle="modal" data-target="#modal_supprimer_demande" data-idaction="{{ action.IDaction }}" class="btn btn-danger btn-xs" title="Supprimer cette demande">Supprimer</a></span>
+										<span class="float-end"><a href="#" id="supprimer_action" data-bs-toggle="modal" data-bs-target="#modal_supprimer_demande" data-idaction="{{ action.IDaction }}" class="btn btn-danger btn-xs" title="Supprimer cette demande">Supprimer</a></span>
 									{% endif %}
 									<span class="text-yellow">Demande en attente de traitement.</span>
 								{% endif %}
@@ -64,17 +64,17 @@
 						{% endif %}
 
 					</div>
-				</li>
+				</div>
 				{% endfor %}
 
 			{% endfor %}
 			
 			<!-- END timeline item -->
-			<li>
-			  <i class="fa fa-clock-o bg-gray"></i>
-			</li>
+			<div>
+			  <i class="timeline-icon fa fa-clock-o bg-gray"></i>
+			</div>
 
-		</ul>
+		</div>
 
 
 		<!-- Modal : Supprimer une demande -->
@@ -83,8 +83,8 @@
 			<div class="modal-content">
 				
 			  <div class="modal-header bg-light-blue">
-				<button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
 				<h4 class="modal-title" id="myModalLabel"><strong>Supprimer une demande</strong></h4>
+				<button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Fermer"></button>
 			  </div>
 			  
 			  <div class="modal-body">
@@ -101,8 +101,8 @@
 			  </div><!-- Fin modal body -->
 			  
 			  <div class="modal-footer">
-				<button type="button" class="btn btn-default" data-dismiss="modal">Annuler</button>
-				<button type="button" class="btn btn-danger" id="supprimer" data-dismiss="modal">Supprimer</button>
+				<button type="button" class="btn btn-default" data-bs-dismiss="modal">Annuler</button>
+				<button type="button" class="btn btn-danger" id="supprimer" data-bs-dismiss="modal">Supprimer</button>
 			  </div>
 
 			</div>
@@ -116,8 +116,8 @@
 			<div class="modal-content">
 				
 			  <div class="modal-header bg-light-blue">
-				<button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
 				<h4 class="modal-title" id="myModalLabel"><strong>Détail de la demande</strong></h4>
+				<button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Fermer"></button>
 			  </div>
 			  
 			  <div class="modal-body">
@@ -139,7 +139,7 @@
 			  </div><!-- Fin modal body -->
 			  
 			  <div class="modal-footer">
-				<button type="button" class="btn btn-default" data-dismiss="modal">Fermer</button>
+				<button type="button" class="btn btn-default" data-bs-dismiss="modal">Fermer</button>
 			  </div>
 
 			</div>
@@ -169,7 +169,7 @@
 			// Validation de la suppression d'une demande
 			$SCRIPT_ROOT = {{ request.script_root|tojson|safe }};
 			$(function() {
-				$('button#supprimer').bind('click', function() {
+				$('button#supprimer').on('click', function() {
 					// Envoie les données au serveur
 					$.getJSON($SCRIPT_ROOT + '/supprimer_demande', {
 						idaction: $("#idaction").val(),

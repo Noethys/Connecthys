@@ -78,7 +78,7 @@
 {% macro planning_semaine_type(dict_planning={}, num_semaine=0) %}
 
 	<!-- Tableau de la semaine-type -->
-	<table id='tableau_semaine_type' class='table table-bordered no-margin'>
+	<table id='tableau_semaine_type' class='table table-bordered m-0'>
 		<tbody>
 			<tr>
 				<th></th>
@@ -113,8 +113,8 @@
 		<div class="modal-content">
 			
 		  <div class="modal-header bg-light-blue">
-			<button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
 			<h4 class="modal-title" id="myModalLabel"><strong>Envoyer les réservations</strong></h4>
+			<button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Fermer"></button>
 		  </div>
 		  
 		  <div class="modal-body">
@@ -142,7 +142,7 @@
 		  </div><!-- Fin modal body -->
 		  
 		  <div class="modal-footer">
-			<button type="button" class="btn btn-danger" data-dismiss="modal">Annuler</button>
+			<button type="button" class="btn btn-danger" data-bs-dismiss="modal">Annuler</button>
 			<button type="button" class="btn btn-primary" id="confirmation">Valider</button>
 		  </div>
 
@@ -157,8 +157,8 @@
 		<div class="modal-content">
 			
 		  <div class="modal-header bg-light-blue">
-			<button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
 			<h4 class="modal-title" id="myModalLabel"><strong>Annuler les modifications</strong></h4>
+			<button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Fermer"></button>
 		  </div>
 		  
 		  <div class="modal-body">
@@ -174,7 +174,7 @@
 		  </div><!-- Fin modal body -->
 		  
 		  <div class="modal-footer">
-			<button type="button" class="btn btn-default" data-dismiss="modal">Non, je veux les conserver</button>
+			<button type="button" class="btn btn-default" data-bs-dismiss="modal">Non, je veux les conserver</button>
 			<button type="button" class="btn btn-danger" id="confirmation_annulation">Oui, je veux les annuler</button>
 		  </div>
 
@@ -190,8 +190,8 @@
 		<div class="modal-content">
 			
 		  <div class="modal-header bg-light-blue">
-			<button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
 			<h4 class="modal-title" id="myModalLabel"><strong>Appliquer une semaine-type</strong></h4>
+			<button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Fermer"></button>
 		  </div>
 		  
 		  <div class="modal-body">
@@ -205,10 +205,10 @@
 					<div class="form-group">
 						<label>Période d'application</label>
 						<div class="input-group">
-							<div class="input-group-addon">
+							<div class="input-group-text">
 								<i class="fa fa-calendar"></i>
 							</div>
-							<input type="text" class="form-control pull-right" id="periode_application">
+							<input type="text" class="form-control float-end" id="periode_application">
 						</div>
 					</div>
 				</div>
@@ -237,15 +237,15 @@
 			
 			<!-- Une semaine sur deux -->
 			<div id='tableau_semaine_type_1'>
-				<div class="nav-tabs-custom no-margin">
+				<div class="nav-tabs-custom m-0">
 					<ul class="nav nav-tabs">
 						{% for num_semaine in [1, 2] %}
-						<li {% if num_semaine == 1 %}class="active"{% endif %}>
-							<a id="tab_sem_{{ num_semaine }}" class="text-primary" href="#tab_{{ num_semaine }}" data-toggle="tab">Semaine {{ num_semaine }}</a>
+						<li class="nav-item">
+							<a id="tab_sem_{{ num_semaine }}" class="nav-link{% if num_semaine == 1 %} active{% endif %} text-primary" href="#tab_{{ num_semaine }}" data-bs-toggle="tab">Semaine {{ num_semaine }}</a>
 						</li>
 						{% endfor %}
 					</ul>
-					<div class="tab-content no-padding">
+					<div class="tab-content p-0">
 						{% for num_semaine in [1, 2] %}
 						<div class="tab-pane {% if num_semaine == 1 %}active{% endif %}" id="tab_{{ num_semaine }}">
 							{{ planning_semaine_type(dict_planning=dict_planning, num_semaine=num_semaine) }}
@@ -257,16 +257,16 @@
 
 			<!-- Semaines paires_/impaires -->
 			<div id='tableau_semaine_type_2'>
-				<div class="nav-tabs-custom no-margin">
+				<div class="nav-tabs-custom m-0">
 					<ul class="nav nav-tabs">
-						<li class="active">
-							<a id="tab_sem_4" class="text-primary" href="#tab_4" data-toggle="tab">Semaine paire</a>
+						<li class="nav-item">
+							<a id="tab_sem_4" class="nav-link active text-primary" href="#tab_4" data-bs-toggle="tab">Semaine paire</a>
 						</li>
-						<li>
-							<a id="tab_sem_5" class="text-primary" href="#tab_5" data-toggle="tab">Semaine impaire</a>
+						<li class="nav-item">
+							<a id="tab_sem_5" class="nav-link text-primary" href="#tab_5" data-bs-toggle="tab">Semaine impaire</a>
 						</li>
 					</ul>
-					<div class="tab-content no-padding">
+					<div class="tab-content p-0">
 						<div class="tab-pane active" id="tab_4">
 							{{ planning_semaine_type(dict_planning=dict_planning, num_semaine=4) }}
 						</div>
@@ -286,7 +286,7 @@
 		  </div><!-- Fin modal body -->
 		  
 		  <div class="modal-footer">
-			<button type="button" class="btn btn-default" data-dismiss="modal">Annuler</button>
+			<button type="button" class="btn btn-default" data-bs-dismiss="modal">Annuler</button>
 			<button type="button" class="btn btn-primary" id="confirmation_appliquer_semaine_type">Appliquer</button>
 		  </div>
 
@@ -388,15 +388,13 @@
 
 	
 	<script>
-		$("input[name='case_type']").on('ifClicked', function(event){
+		$("input[name='case_type']").on('click', function(event){
 			// Coche une unité à la fois
 			if({{ dict_planning["periode"].activite.unites_multiples }} == 0) {
 				var semaine = $(this).attr('data-semaine');
 				var jour = $(this).attr('data-jour');
 				var IDunite = $(this).attr('data-IDunite');
-				$("input[data-semaine='" + semaine + "'][data-jour='" + jour + "']:checked").each(function() {
-					$(this).iCheck('uncheck');
-					});
+				$("input[data-semaine='" + semaine + "'][data-jour='" + jour + "']:checked").not(this).prop('checked', false);
 				};
 			});
 
@@ -408,7 +406,7 @@
 	// Annulation des modifications ?
 	dirty = 0;
 	$(function() {
-		$('a#retour_reservations,button#annuler,a[id!="imprimer"][id!="tab_sem_1"][id!="tab_sem_2"][id!="tab_sem_4"][id!="tab_sem_5"]').bind('click', function(event) {
+		$('a#retour_reservations,button#annuler,a[href][id!="imprimer"][id!="tab_sem_1"][id!="tab_sem_2"][id!="tab_sem_4"][id!="tab_sem_5"]').on('click', function(event) {
 			var href = $(this).attr('href');
 			if(dirty == 1) {
 				$('#modal_annulation').modal('show');
@@ -424,7 +422,7 @@
 	<script>
 	// Confirmation de l'annulation des modifications
 	$(function() {
-		$('button#confirmation_annulation').bind('click', function() {
+		$('button#confirmation_annulation').on('click', function() {
 			location.href = "{{ url_for('reservations') }}"
 			});
 		});
@@ -436,15 +434,13 @@
 			if({{ dict_planning["periode"].activite.unites_multiples }} == 0) {
 				var date = ctrl.attr('data-date');
 				var IDunite = ctrl.attr('data-IDunite');
-				$("input[data-date='" + date + "']:checked").each(function() {
-					$(this).iCheck('uncheck');
-					});
+				$("input[data-date='" + date + "']:checked").not(ctrl).prop('checked', false);
 				};
 			// définit dirty
 			dirty = 1;
 			};
 
-		$('input#case').on('ifClicked', function(event){
+		$('input#case').on('click', function(event){
 			VerifieCocheUnique($(this));
 			});
 
@@ -505,7 +501,7 @@
 	// Impression réservations
 	$SCRIPT_ROOT = {{ request.script_root|tojson|safe }};
 	$(function() {
-		$('a#imprimer').bind('click', function() {
+		$('a#imprimer').on('click', function() {
 			var liste_resultats = [];
 			$("input#case:checked").each(function() {
 				var date = $(this).attr('data-date');
@@ -530,7 +526,7 @@
 	// Validation de l'envoi des réservations
 	$SCRIPT_ROOT = {{ request.script_root|tojson|safe }};
 	$(function() {
-		$('button#confirmation').bind('click', function() {
+		$('button#confirmation').on('click', function() {
 			var liste_resultats = [];
 			$("input#case:checked").each(function() {
 				var date = $(this).attr('data-date');
@@ -583,7 +579,7 @@
 	// Confirmation de l'application de la semaine-type
 	$SCRIPT_ROOT = {{ request.script_root|tojson|safe }};
 	$(function() {
-		$('button#confirmation_appliquer_semaine_type').bind('click', function() {
+		$('button#confirmation_appliquer_semaine_type').on('click', function() {
 			
 			// Récupération de la période d'application
 			var date_debut = $('#periode_application').data('daterangepicker').startDate.format('YYYY-MM-DD');
@@ -613,7 +609,7 @@
 				var num_semaine = datejs.isoWeek();
 				var IDunite = $(this).attr('data-IDunite');
 				
-				$(this).iCheck('uncheck');
+				$(this).prop('checked', false);
 				
 				for (var i=0; i < liste_resultats.length; i++){
 					if (dateeng >= date_debut && dateeng <= date_fin && liste_resultats[i].jour == num_jour && liste_resultats[i].IDunite == IDunite){
@@ -633,7 +629,7 @@
 						// Application réservation
 						if (valide == true){
 							VerifieCocheUnique($(this));
-							$(this).iCheck('check');
+							$(this).prop('checked', true);
 							}
 						}
 					}

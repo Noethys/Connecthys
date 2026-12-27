@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="fr" data-bs-theme="light">
   <head>
     {%- block head %}
     <title>{% block title %}{% endblock title %}</title>
@@ -9,17 +9,14 @@
     {%- endblock metas %}
     {%- block styles %}
 	<link rel="shortcut icon" href="{{ url_for('static', filename='img/favicon.ico') }}">
-    <!-- bootstrap 3.0.2 -->
-    <link href="{{ adminlte_find_resource('bootstrap/css/bootstrap.css', cdn='local') }}" rel="stylesheet" type="text/css" />
-    <!-- font Awesome -->
-    <!-- <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.5.0/css/font-awesome.min.css"> -->
+    <!-- Police Source Sans 3 -->
+    <link href="{{ adminlte_find_resource('plugins/source-sans-3/source-sans-3.css', cdn='local', use_minified=False) }}" rel="stylesheet" type="text/css" />
+    <!-- Font Awesome 4 -->
     <link href="{{ adminlte_find_resource('plugins/font-awesome/css/font-awesome.min.css', cdn='local', use_minified=False) }}" rel="stylesheet" type="text/css" />
-    <!-- Ionicons -->
-    <!-- <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/ionicons/2.0.1/css/ionicons.min.css"> -->
-    <!-- Theme style -->
+    <!-- AdminLTE 4 (inclut Bootstrap 5) -->
     <link href="{{ adminlte_find_resource('dist/css/AdminLTE.min.css', cdn='local', use_minified=False) }}" rel="stylesheet" type="text/css" />
-    <!-- Skin  -->
-    <link href="{{ adminlte_find_resource('dist/css/skins/_all-skins.min.css', cdn='local', use_minified=False) }}" rel="stylesheet" type="text/css" />
+    <!-- Thème Connecthys : skins, couleurs et composants -->
+    <link href="{{ adminlte_find_resource('dist/css/connecthys.css', cdn='local', use_minified=False) }}" rel="stylesheet" type="text/css" />
 	{%- endblock styles %}
     {%- endblock head %}
   </head>
@@ -32,10 +29,8 @@
     {% block scripts %}
 	<!-- jQuery -->
 	<script src="{{ adminlte_find_resource('plugins/jQuery/jquery.min.js', cdn='local', use_minified=False) }}"></script>
-	<!-- Bootstrap -->
-	<script src="{{ adminlte_find_resource('bootstrap/js/bootstrap.min.js', cdn='local',  use_minified=False) }}"></script>
-	<!-- AdminLTE App -->
-	<script src="{{ adminlte_find_resource('dist/js/app.min.js', cdn='local', use_minified=False) }}"></script>
+	<!-- Bootstrap 5 (avec Popper) -->
+	<script src="{{ adminlte_find_resource('bootstrap/js/bootstrap.bundle.min.js', cdn='local', use_minified=False) }}"></script>
 	{%- endblock scripts %}
 
     </body>

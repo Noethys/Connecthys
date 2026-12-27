@@ -26,19 +26,19 @@
 	<!-- Liste des messages -->
 	{% if GetParametre("ACCUEIL_MESSAGES_AFFICHER", dict_parametres) == 'True' and liste_messages|length > 0 %}
 	<div class="row">
-		<div class="col-xs-12">
+		<div class="col-12">
 										  
-			<div class="box box-primary">
-				<div class="box-header with-border">
-					<h3 class="box-title">Messages</h3>
+			<div class="card card-outline card-primary">
+				<div class="card-header">
+					<h3 class="card-title">Messages</h3>
 				</div>
 			<!-- /.box-header -->
 				
-				<div class="box-body">
+				<div class="card-body">
 					
 					<ul>
 					{% for message in liste_messages %}
-						<li>{{ message.texte }} {% if message.Is_nouveau() == True %}<small class="label bg-green">Nouveau</small>{% endif %}</li>
+						<li>{{ message.texte }} {% if message.Is_nouveau() == True %}<small class="badge bg-green">Nouveau</small>{% endif %}</li>
 					{% endfor %}
 					</ul>
 				
@@ -54,15 +54,15 @@
 	<!-- Liste etat du dossier -->
 	{% if GetParametre("ACCUEIL_ETAT_DOSSIER_AFFICHER", dict_parametres) == 'True' %}
 	<div class="row">
-		<div class="col-xs-12">
+		<div class="col-12">
 										  
-			<div class="box box-{% if liste_pieces_manquantes|length > 0 %}danger{% else %}success{% endif %}">
-				<div class="box-header with-border">
-					<h3 class="box-title">Etat de votre dossier</h3>
+			<div class="card card-outline card-{% if liste_pieces_manquantes|length > 0 %}danger{% else %}success{% endif %}">
+				<div class="card-header">
+					<h3 class="card-title">Etat de votre dossier</h3>
 				</div>
 			<!-- /.box-header -->
 				
-				<div class="box-body">
+				<div class="card-body">
 					
 					<ul>
 					
@@ -115,7 +115,7 @@
 		
 			{% set page = dict_menu["page"] %}
 			
-			<div class="col-lg-4 col-xs-6">
+			<div class="col-lg-4 col-6">
 			  <a href="{{ page }}" class="small-box bg-{{ g.dict_pages[page]['couleur'] }}">
 				<div class="inner">
 				  <h2>

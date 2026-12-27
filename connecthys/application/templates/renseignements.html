@@ -40,25 +40,6 @@
   *border-right-width: 2px;
   *border-bottom-width: 2px;
 
-  .ui-menu-item > a.ui-corner-all {
-    display: block;
-    padding: 3px 15px;
-    clear: both;
-    font-weight: normal;
-    line-height: 18px;
-    color: #555555;
-    white-space: nowrap;
-
-    &.ui-state-hover, &.ui-state-active {
-      color: #ffffff;
-      text-decoration: none;
-      background-color: #0088cc;
-      border-radius: 0px;
-      -webkit-border-radius: 0px;
-      -moz-border-radius: 0px;
-      background-image: none;
-    }
-  }
 }
 
 	</style>
@@ -82,7 +63,7 @@
 		
 
 {% for individu in liste_individus %}
-<div class="box box-widget widget-user-2">
+<div class="card widget-user-2">
 	
 	<!-- Définit une couleur au hasard pour l'individu -->
 	{% set couleur = individu.couleur %}
@@ -91,15 +72,15 @@
 	<!-- Nom de l'individu -->
 	<div class="widget-user-header bg-{{ couleur }}">
 		<div class="widget-user-image">
-			<img class="img-circle" src="{{ url_for('static', filename=individu.get_image()) }}" alt="User Avatar">
+			<img class="rounded-circle" src="{{ url_for('static', filename=individu.get_image()) }}" alt="User Avatar">
 		</div>
 		<h3 class="widget-user-username">{{ individu.GetRenseignement("prenom") or individu.GetRenseignement("nom") }}</h3>
 		<h5 class="widget-user-desc">{{ individu.get_date_naiss() }}&nbsp;</h5>
 	</div>
 	
 	<!-- Liste des renseignements -->
-	<div class="box-footer no-padding">
-		<table class="table table-bordered table-striped no-margin">
+	<div class="card-footer p-0">
+		<table class="table table-bordered table-striped m-0">
 			<tbody>
 				
 				{% if (individu.IDcategorie == 1 and GetParametre("RENSEIGNEMENTS_ADULTE_NOM", dict_parametres) != 'masquer') or (individu.IDcategorie == 2 and GetParametre("RENSEIGNEMENTS_ENFANT_NOM", dict_parametres) != 'masquer') %}
@@ -203,9 +184,9 @@
 	</div>
 		
 	{% if GetParametre("RENSEIGNEMENTS_MODIFIER", dict_parametres) == "True" %}
-	<div class="box-footer no-margin">
+	<div class="card-footer m-0">
 		{% if champs_modifies == True %}<font color="red" size="2px">* Modification en attente de validation par l'administrateur</font>{% endif %}
-		<span class="pull-right"><a href="#" id="demander_modification" data-idindividu="{{ individu.IDindividu }}" class="btn btn-primary btn-xs bouton_modifier" title="Modifier les renseignements de {{ individu.GetRenseignement("prenom") }}"><i class="fa fa-pencil"></i> Modifier</a></span>
+		<span class="float-end"><a href="#" id="demander_modification" data-idindividu="{{ individu.IDindividu }}" class="btn btn-primary btn-xs bouton_modifier" title="Modifier les renseignements de {{ individu.GetRenseignement("prenom") }}"><i class="fa fa-pencil"></i> Modifier</a></span>
 	</div>
 	{% endif %}
 
@@ -221,8 +202,8 @@
 		<div class="modal-content">
 		
 			<div class="modal-header bg-light-blue">
-				<button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
 				<h4 class="modal-title" id="myModalLabel"><strong>Demander une modification des renseignements</strong></h4>
+				<button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Fermer"></button>
 			</div>
 	  
 			<div class="modal-body">
@@ -231,7 +212,7 @@
 			</div>
 
 			<div class="modal-footer">
-				<button type="button" class="btn btn-default" data-dismiss="modal">Annuler</button>
+				<button type="button" class="btn btn-default" data-bs-dismiss="modal">Annuler</button>
 				<button type="button" class="btn btn-primary" id="envoyer">Valider</button>
 			</div>
 
@@ -375,9 +356,9 @@
 			var url = "{{ url_for('modifier_renseignements') }}" + "?IDindividu=" + idindividu;
 			$.get(url, function(data) {
 				$('#modal_demander_modification #questionnaire').html(data);
-				$('#modal_demander_modification').modal();
+				$('#modal_demander_modification').modal('show');
 				
-				$('#modal_demander_modification #date_naiss').inputmask('dd/mm/yyyy', { 'placeholder': 'jj/mm/aaaa' })
+				$('#modal_demander_modification #date_naiss').inputmask({ alias: 'datetime', inputFormat: 'dd/mm/yyyy', placeholder: 'jj/mm/aaaa' })
 				$('#modal_demander_modification #tel_domicile').inputmask('99.99.99.99.99.', { 'placeholder': '__.__.__.__.__.' })
 				$('#modal_demander_modification #tel_mobile').inputmask('99.99.99.99.99.', { 'placeholder': '__.__.__.__.__.' })
 				$('#modal_demander_modification #travail_tel').inputmask('99.99.99.99.99.', { 'placeholder': '__.__.__.__.__.' })
@@ -407,7 +388,7 @@
 		// Validation de l'envoi de la demande de modification
 		$SCRIPT_ROOT = {{ request.script_root|tojson|safe }};
 		$(function() {
-			$('button#envoyer').bind('click', function(event) {
+			$('button#envoyer').on('click', function(event) {
 				// Envoie les données au serveur
 				$.getJSON({
 					url: "{{ url_for('envoyer_modification_renseignements') }}",
@@ -439,9 +420,7 @@
 	});
 	</script>
 		
-	<script src="{{ adminlte_find_resource('plugins/input-mask/jquery.inputmask.js', cdn='local', use_minified=False)}}"></script>
-	<script src="{{ adminlte_find_resource('plugins/input-mask/jquery.inputmask.date.extensions.js', cdn='local', use_minified=False)}}"></script>
-	<script src="{{ adminlte_find_resource('plugins/input-mask/jquery.inputmask.extensions.js', cdn='local', use_minified=False)}}"></script>
+	<script src="{{ adminlte_find_resource('plugins/input-mask/jquery.inputmask.min.js', cdn='local', use_minified=False) }}"></script>
 
 	{# Historiques des demandes #}
 	{{ macros_historique.historique_scripts(historique=historique, page="renseignements") }}

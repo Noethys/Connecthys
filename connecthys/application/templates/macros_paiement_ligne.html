@@ -2,19 +2,19 @@
 		
 	{% if current_user.Is_paiement_ligne_actif(dict_parametres) == True %}
 	{% if current_user.email !="" %}
-	<div class="box box-success ">
-		<div class="box-header with-border">
-			<h3 class="box-title">Payer en ligne</h3>
+	<div class="card card-outline card-success">
+		<div class="card-header">
+			<h3 class="card-title">Payer en ligne</h3>
 		</div>
-		<div class="box-body">
+		<div class="card-body">
 			{% if GetParametre('PAIEMENT_EN_LIGNE_SYSTEME', dict_parametres) in ("3", "4") %}
-				<img src="{{ url_for('static', filename='img/payzen.png') }}" class="pull-right" alt="Logo Payzen">
+				<img src="{{ url_for('static', filename='img/payzen.png') }}" class="float-end" alt="Logo Payzen">
 				<p>Vous pouvez payer en ligne à l'aide de votre carte bancaire. Les transactions effectuées sur ce portail sont sécurisées par la plateforme de paiement en ligne PayZen. Cliquez sur le bouton ci-dessous pour sélectionner le montant à régler et accéder au site sécurisé de notre partenaire.</p>
 			{% else %}
 				<p>Vous pouvez payer en ligne à l'aide de votre carte bancaire. Les transactions effectuées sur ce portail sont sécurisées par la plateforme de paiement en ligne TIPI. Cliquez sur le bouton ci-dessous pour sélectionner le montant à régler et accéder au site sécurisé de notre partenaire.</p>
 			{% endif %}
 			<div>
-				<a href="#" class="btn btn-success" data-toggle="modal" data-target="#modal_selection_factures" title="Payer en ligne avec une carte bancaire"><i class="fa fa-credit-card"></i> &nbsp;&nbsp;&nbsp;Payer en ligne&nbsp;&nbsp;</a>
+				<a href="#" class="btn btn-success" data-bs-toggle="modal" data-bs-target="#modal_selection_factures" title="Payer en ligne avec une carte bancaire"><i class="fa fa-credit-card"></i> &nbsp;&nbsp;&nbsp;Payer en ligne&nbsp;&nbsp;</a>
 			</div>
 		</div>
 	</div>
@@ -26,13 +26,13 @@
 	  <div class="modal-dialog" role="document">
 		<div class="modal-content">
 		  <div class="modal-header bg-light-blue">
-			<button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
 			<h4 class="modal-title" id="myModalLabel">Paiement en ligne</h4>
+			<button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Fermer"></button>
 		  </div>
 		  <div class="modal-body">
 			<p>Cochez les sommes à payer et cliquez sur le bouton Payer pour accéder à la page de paiement sécurisée de notre partenaire.</p>
 			<div id="message_erreur" class="text-red"></div>
-			<div class="box-body table-responsive">
+			<div class="card-body table-responsive">
 				
 				<table class="table table-bordered table-striped">
 					<tbody>
@@ -85,7 +85,7 @@
 		  </div>
 		  <div class="modal-footer">
 			<div id="div_form_paiement" style="visibility:hidden"></div>
-			<button type="button" class="btn btn-default" data-dismiss="modal">Annuler</button>
+			<button type="button" class="btn btn-default" data-bs-dismiss="modal">Annuler</button>
 			<a class='btn btn-primary' id="valider_montant">Payer</a>
 		  </div>
 		</div>
@@ -119,7 +119,7 @@ Mise à jour du bandeau sur la page factures
 	<script type="text/javascript">
 		$(document).ready(function() {
 		    // Mise à jour du montant total du règlement
-		    $('input').on('ifToggled', function(event){
+		    $('input').on('change', function(event){
 			var montant_reglement = 0.0;
 			$("input[name='check_impaye']:checked").each(function() {
 				montant_reglement += parseFloat($(this).val());
@@ -137,11 +137,9 @@ Sélection d une seule facture si multi factures non actif
 -->
 	<script type="text/javascript">
 		$(document).ready(function() {
-			$("#modal_selection_factures input[name='check_impaye']:not(checked)").on('ifClicked', function(e) {
-				clickedCheckbox = $(this); // Sauvegarde de l'élément cliqué/tapé
-
-				$("#modal_selection_factures input[name='check_impaye']:checked").iCheck('uncheck'); // Selecteur sur les checkboxes deja checked et retrait du check
-				clickedCheckbox.iCheck('check'); // Check du checkbox cliqué/tapé
+			$("#modal_selection_factures input[name='check_impaye']").on('click', function(e) {
+				// Décoche les autres lignes : une seule facture à la fois
+				$("#modal_selection_factures input[name='check_impaye']:checked").not(this).prop('checked', false);
 			});
 		});
 	</script>
@@ -166,7 +164,7 @@ Validation du paiement en ligne
 				selected_impayes.push($(this).attr("data-type") + "##" + $(this).attr("data-id") + "##" + $(this).attr("data-solde"));
 				montant_reglement += parseFloat($(this).attr("data-solde"));
 			});
-			if (($("input[name='check_echelonnement']").length) && ($("input[name='check_echelonnement']").iCheck('update')[0].checked === true)) {
+			if (($("input[name='check_echelonnement']").length) && ($("input[name='check_echelonnement']")[0].checked === true)) {
 		    	paiement_echelonne = 1;
 			}
 

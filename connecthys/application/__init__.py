@@ -109,7 +109,7 @@ if config_ok == True :
 
     # Connexion avec flask_migrate
     from flask_migrate import Migrate
-    if db.engine.url.drivername == 'sqlite':
+    if app.config['SQLALCHEMY_DATABASE_URI'].startswith('sqlite'):
         migrate = Migrate(app, db, compare_type=True, render_as_batch=True)
     else:
         migrate = Migrate(app, db, compare_type=True)
@@ -125,19 +125,27 @@ if config_ok == True :
     captcha = None
     if app.config.get('CAPTCHA', 1) == 1:
         try:
-            from flask_sessionstore import Session, SqlAlchemySessionInterface
             from captchas import MyFlaskSessionCaptcha as FlaskSessionCaptcha
             app.config['SESSION_TYPE'] = 'sqlalchemy'
-            session = Session(app)
-            SqlAlchemySessionInterface(app, db, "sessions", "sess_")
-            # session.app.session_interface.db.create_all()
+            if hasattr(app, "session_cookie_name"):
+                # Flask < 2.3 : flask_sessionstore
+                from flask_sessionstore import Session, SqlAlchemySessionInterface
+                session = Session(app)
+                SqlAlchemySessionInterface(app, db, "sessions", "sess_")
+            else:
+                # Flask >= 2.3 : flask_session (table distincte car le format des données est différent)
+                from flask_session import Session
+                app.config['SESSION_SQLALCHEMY'] = db
+                app.config['SESSION_SQLALCHEMY_TABLE'] = 'sessions_portail'
+                app.config['SESSION_KEY_PREFIX'] = 'sess_'
+                session = Session(app)
             app.config['CAPTCHA_ENABLE'] = True
             app.config['CAPTCHA_LENGTH'] = 5
             app.config['CAPTCHA_WIDTH'] = 320
             app.config['CAPTCHA_HEIGHT'] = 50
             captcha = FlaskSessionCaptcha(app)
-        except:
-            app.logger.info("flask_sessionstore non fonctionnel")
+        except Exception as err:
+            app.logger.error("ATTENTION, captcha desactive : %s" % err)
             app.config['CAPTCHA'] = 0
 
     # Connexion avec Flask_mail
@@ -161,26 +169,27 @@ if config_ok == True :
     csrf.init_app(app)
 
     # Flask-uploads
-    from flask_uploads import configure_uploads, UploadSet, patch_request_class
+    from flask_uploads import configure_uploads, UploadSet
     app.REP_PIECES = REP_PIECES
     app.pieces = UploadSet('pieces', ["pdf", "jpg", "jpeg", "png"], default_dest=lambda app: REP_PIECES)
     configure_uploads(app, app.pieces)
-    patch_request_class(app, size=(5 * 1024 * 1024))
+    app.config['MAX_CONTENT_LENGTH'] = 5 * 1024 * 1024
 
     # Import des views et des models
     import models, views, utils
 
     # Recherche la version de la base de données
-    versionDB = models.GetVersionDB()
+    with app.app_context():
+        versionDB = models.GetVersionDB()
 
-    # Création de la base de données si nécessaire
-    if versionDB == None :
-        models.CreationDB()
+        # Création de la base de données si nécessaire
+        if versionDB == None :
+            models.CreationDB()
 
-    # Vérifie que la DB est à jour
-    if versionDB != None :
-        if updater.GetVersionTuple(__version__) > updater.GetVersionTuple(versionDB) :
-            models.UpgradeDB()
+        # Vérifie que la DB est à jour
+        if versionDB != None :
+            if updater.GetVersionTuple(__version__) > updater.GetVersionTuple(versionDB) :
+                models.UpgradeDB()
 
 # Si configuration absente     
 if config_ok == False :

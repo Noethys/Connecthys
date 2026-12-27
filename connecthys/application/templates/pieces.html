@@ -11,15 +11,15 @@
 
 	<!-- Liste des pièces manquantes -->
 	<div class="row">
-		<div class="col-xs-12">
+		<div class="col-12">
 										  
-			<div class="box box-{% if liste_pieces_manquantes|length > 0 %}danger{% else %}success{% endif %}">
-				<div class="box-header with-border">
-					<h3 class="box-title">Liste des pièces manquantes</h3>
+			<div class="card card-outline card-{% if liste_pieces_manquantes|length > 0 %}danger{% else %}success{% endif %}">
+				<div class="card-header">
+					<h3 class="card-title">Liste des pièces manquantes</h3>
 				</div>
 			<!-- /.box-header -->
 				
-				<div class="box-body table-responsive">
+				<div class="card-body table-responsive">
 					{% if liste_pieces_manquantes|length > 0 %}
 					
 					<p>Il reste {{ liste_pieces_manquantes|length }} pièce{% if liste_pieces_manquantes|length > 1 %}s{% endif %} à fournir pour compléter le dossier :</p>
@@ -47,14 +47,14 @@
 	<!-- Zone de téléchargement -->
 	{% if GetParametre("PIECES_AUTORISER_TELECHARGEMENT", dict_parametres) == 'True' and liste_types_pieces|length > 0 %}
 	<div class="row">
-		<div class="col-xs-12">
+		<div class="col-12">
 		  
-			<div class="box box-primary">
-				<div class="box-header">
-					<h3 class="box-title">Téléchargement de pièces</h3>
+			<div class="card card-outline card-primary">
+				<div class="card-header">
+					<h3 class="card-title">Téléchargement de pièces</h3>
 				</div>
 			
-            <div class="box-body">
+            <div class="card-body">
 
 				<p>Cliquez sur les pièces ci-dessous pour les télécharger :</p>
 
@@ -78,18 +78,18 @@
 	<!-- Zone d'upload de pièces -->
 	{% if GetParametre("PIECES_AUTORISER_UPLOAD", dict_parametres) == 'True' %}
 	<div class="row">
-		<div class="col-xs-12">
+		<div class="col-12">
 
-			<div class="box box-success">
-				<div class="box-header">
-					<h3 class="box-title">Envoi de pièces</h3>
+			<div class="card card-outline card-success">
+				<div class="card-header">
+					<h3 class="card-title">Envoi de pièces</h3>
 				</div>
 
-            <div class="box-body">
+            <div class="card-body">
 
 				<p>Cliquez sur le bouton ci-dessous pour transmettre une pièce à l'administrateur :</p>
-				<button type="button" id="upload" class="btn btn-primary" data-toggle="modal" data-target="#modal_upload_piece" data-backdrop="static" data-keyboard="false">
-					<i class="fa fa-send-o margin-r-5"></i> Transmettre une pièce
+				<button type="button" id="upload" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modal_upload_piece" data-bs-backdrop="static" data-bs-keyboard="false">
+					<i class="fa fa-send-o me-1"></i> Transmettre une pièce
 				</button>
 
 			</div>
@@ -120,7 +120,7 @@
 							<h4>Sélectionnez le fichier à transmettre</h4>
 							<div class="form-group">
 								{{ form.piece() }}
-								<p class="help-block">Formats acceptés : pdf, jpg, jpeg ou png (5 Mo max).</p>
+								<p class="form-text">Formats acceptés : pdf, jpg, jpeg ou png (5 Mo max).</p>
 							</div>
 
 							<div {% if not liste_pieces_manquantes %}style="display: none;"{% endif %}>
@@ -132,7 +132,7 @@
 										{% endfor %}
 										<option value="0">Un autre type de pièce</option>
 									</select>
-									<p class="help-block">Sélectionnez 'Un autre type de pièce' si la pièce souhaitée n'apparaît pas dans la liste.</p>
+									<p class="form-text">Sélectionnez 'Un autre type de pièce' si la pièce souhaitée n'apparaît pas dans la liste.</p>
 								</div>
 							</div>
 
@@ -140,7 +140,7 @@
 								<h4>Donnez un titre à cette pièce</h4>
 								<div class="form-group">
 									{{ form.titre_piece(class='form-control', placeholder='') }}
-									<p class="help-block">Exemple : Certificat médical de Soline.</p>
+									<p class="form-text">Exemple : Certificat médical de Soline.</p>
 								</div>
 							</div>
 
@@ -155,15 +155,15 @@
 						<div id="message_erreur" class="text-red"></div>
 
 						<!-- Chargement en cours -->
-						<div id="div_attente" class="alert alert-success no-margin" style="display: none;">
-							<h4></h><i class='fa fa-spinner fa-spin margin-r-5'></i> Envoi en cours</h4>
+						<div id="div_attente" class="alert alert-success m-0" style="display: none;">
+							<h4></h><i class='fa fa-spinner fa-spin me-1'></i> Envoi en cours</h4>
 							Merci de patienter quelques instants durant l'envoi du fichier...
 						</div>
 
 					</div><!-- Fin modal body -->
 
 					<div id="div_boutons_envoi" class="modal-footer">
-						<button type="button" class="btn btn-danger" data-dismiss="modal">Annuler</button>
+						<button type="button" class="btn btn-danger" data-bs-dismiss="modal">Annuler</button>
 						<input type="submit" value="Valider" class="btn btn-primary">
 					</div>
 

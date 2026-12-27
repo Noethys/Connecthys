@@ -3,9 +3,6 @@
 
 {%- block styles %}
 	{{ super() }}
-	<link href="{{ adminlte_find_resource('plugins/fullcalendar/fullcalendar.min.css', cdn='local', use_minified=False) }}" rel="stylesheet">
-	<link href="{{ adminlte_find_resource('plugins/fullcalendar/fullcalendar.print.min.css', cdn='local', use_minified=False) }}" rel="stylesheet"  media="print">
-	<link href="{{ adminlte_find_resource('plugins/fullcalendar/scheduler.min.css', cdn='local', use_minified=False) }}" rel="stylesheet">
 {%- endblock styles %}
 
 
@@ -19,20 +16,20 @@
 
 	<!-- Liste des locations -->
 	<div class="row">
-		<div class="col-xs-12">
-			<div class="box box-primary">
+		<div class="col-12">
+			<div class="card card-outline card-primary">
 
-				<div class="box-header with-border">
-					<h3 class="box-title">Vos prochaines locations</h3>
+				<div class="card-header">
+					<h3 class="card-title">Vos prochaines locations</h3>
 				</div>
 				<!-- /.box-header -->
 
 				{% if prochaines_locations|length == 0 %}
-					<div class="box-body">
+					<div class="card-body">
 						Aucune location à afficher
 					</div>
 				{% else %}
-					<div class="box-body table-responsive no-padding">
+					<div class="card-body table-responsive p-0">
 						<table class="table table-bordered table-striped">
 							<tbody>
 								<tr>
@@ -62,8 +59,8 @@
 				{% endif %}
 				<!-- /.box-body -->
 
-				<div class="box-footer">
-					<ul class="no-margin pull-right">
+				<div class="card-footer">
+					<ul class="m-0 float-end">
 						<a href="{{ url_for('planning_locations') }}" class="btn btn-primary" ><i class="icon fa fa-calendar"></i>&nbsp;&nbsp; Accéder au calendrier des réservations</a>
 					</ul>
 				</div>

@@ -4,7 +4,7 @@
 <div class="user-panel">
 	{% if GetParametre('ORGANISATEUR_IMAGE', dict_parametres) != '' %}
 		<div class="image">
-			<img src="{{ url_for('static', filename=GetParametre('ORGANISATEUR_IMAGE', dict_parametres)) }}" alt="User Image" {% if GetParametre('ORGANISATEUR_IMAGE_ROND', dict_parametres) == 'True' %}class="img-circle"{% endif %}>
+			<img src="{{ url_for('static', filename=GetParametre('ORGANISATEUR_IMAGE', dict_parametres)) }}" alt="" {% if GetParametre('ORGANISATEUR_IMAGE_ROND', dict_parametres) == 'True' %}class="rounded-circle"{% endif %}>
 		</div>
 	{% endif %}
 	<div class="info">
@@ -20,7 +20,7 @@
   
 
 <div>
-	<ul class="sidebar-menu">
+	<ul class="nav sidebar-menu flex-column">
 
 		{% if current_user.role == "famille" %}
 			{% set liste_pages = g.liste_pages_familles %}
@@ -34,7 +34,7 @@
 		
 			{% if dict_menu["type"] == "label" %}
 		
-				<li class="header">{{ dict_menu["label"] }}</li>
+				<li class="nav-header">{{ dict_menu["label"] }}</li>
 		
 			{% else %}
 			
@@ -42,14 +42,10 @@
 			
 				{% if page == "accueil_famille" or page == "accueil_admin" or dict_menu["affichage"] == True or GetParametre(dict_menu["affichage"], dict_parametres) == 'True' %}
 				
-					{% if page == active_page %}
-						<li class="active">
-					{% else %}
-						<li>
-					{% endif %}
-						<a class="item_sidemenu" href="{% if 'num_page' in dict_menu %}{{ url_for('page_perso', num_page=dict_menu['num_page']) }}{% else %}{{ url_for(page) }}{% endif %}">
-							<i class="fa {{ g.dict_pages[page]['icone'] }}"></i> {# Pour avoir la couleur, ajouter : text-{{ g.dict_pages[page]['couleur'] }}  #}
-							<span>{{ g.dict_pages[page]['nom'] }}</span>
+					<li class="nav-item">
+						<a class="nav-link item_sidemenu{% if page == active_page %} active{% endif %}" href="{% if 'num_page' in dict_menu %}{{ url_for('page_perso', num_page=dict_menu['num_page']) }}{% else %}{{ url_for(page) }}{% endif %}">
+							<i class="nav-icon fa {{ g.dict_pages[page]['icone'] }}"></i> {# Pour avoir la couleur, ajouter : text-{{ g.dict_pages[page]['couleur'] }}  #}
+							<p>{{ g.dict_pages[page]['nom'] }}</p>
 						</a>
 					</li>
 			

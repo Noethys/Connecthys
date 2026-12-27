@@ -6,7 +6,7 @@
 {{ super() }}
 <!-- Modification couleur tab -->
 <style type="text/css" media="screen">
-.nav-tabs-custom > .nav-tabs > li.active {
+.nav-tabs-custom > .nav-tabs > li > a.active {
 	border-top-color: #ffffff;
 	font-weight: bold;
 }
@@ -25,7 +25,7 @@
   
 
 {% for individu in liste_individus %}
-<div class="box box-widget widget-user-2">
+<div class="card widget-user-2">
 	
 	<!-- Définit une couleur au hasard pour l'individu -->
 	{% set couleur = individu.couleur %}
@@ -33,42 +33,42 @@
 	<!-- Nom de l'individu -->
 	<div class="widget-user-header bg-{{ couleur }}">
 		<div class="widget-user-image">
-			<img class="img-circle" src="{{ url_for('static', filename=individu.get_image()) }}" alt="User Avatar">
+			<img class="rounded-circle" src="{{ url_for('static', filename=individu.get_image()) }}" alt="User Avatar">
 		</div>
 		<h3 class="widget-user-username">{{ individu.GetRenseignement("prenom") or individu.GetRenseignement("nom") }}</h3>
 		<h5 class="widget-user-desc">{{ individu.get_date_naiss() }}&nbsp;</h5>
 	</div>
 	
 	{% if GetNbrePeriodesActives(individu.inscriptions_actives) == 0 %}
-		<div class="box-footer">
+		<div class="card-footer">
 			<p>Aucune période d'inscription disponible</p>
 		</div>
 	{% else %}
 		<!-- Liste des périodes -->
-		<div class="box-footer no-padding">
+		<div class="card-footer p-0">
 		
-			<div class="nav-tabs-custom no-margin">
+			<div class="nav-tabs-custom m-0">
 			
 				<ul class="nav nav-tabs">
 					{% for inscription in individu.inscriptions_actives %}
-						<li {% if loop.index == 1 %}class="active"{% endif %}>
-							<a class="text-{{ couleur }}" href="#tab_{{ inscription.IDinscription }}_{{ loop.index }}" data-toggle="tab">{{ inscription.activite.nom }}</a>
+						<li class="nav-item">
+							<a class="nav-link{% if loop.index == 1 %} active{% endif %} text-{{ couleur }}" href="#tab_{{ inscription.IDinscription }}_{{ loop.index }}" data-bs-toggle="tab">{{ inscription.activite.nom }}</a>
 						</li>
 					{% endfor %}
 				</ul>
 							
-				<div class="tab-content no-padding">
+				<div class="tab-content p-0">
 					
 					{% for inscription in individu.inscriptions_actives %}
 						<div class="tab-pane {% if loop.index == 1 %}active{% endif %}" id="tab_{{ inscription.IDinscription }}_{{ loop.index }}">
-							<ul class="nav nav-stacked">
+							<ul class="nav nav-stacked flex-column">
 								{% for periode in inscription.activite.periodes %}
 									{% if periode.Is_active_today() == True %}
 										<li>
 											<a href="{{ url_for('planning', IDindividu=inscription.IDindividu, IDperiode=periode.IDperiode, index_couleur=individu.index_couleur) }}">
 												<i class="fa fa-calendar text-{{ couleur }}"></i>
 												{{ periode.nom }}
-												<small class="pull-right">Du {{ DateDDEnFr(periode.date_debut) }} au {{ DateDDEnFr(periode.date_fin) }}</small>
+												<small class="float-end">Du {{ DateDDEnFr(periode.date_debut) }} au {{ DateDDEnFr(periode.date_fin) }}</small>
 											</a>
 										</li>
 									{% endif %}

@@ -3,13 +3,13 @@
   
 {% block content -%}
   
-	<div class="box box-primary">
+	<div class="card card-outline card-primary">
 	
-		<div class="box-header with-border">
-			<h3 class="box-title">Mentions légales</h3>
+		<div class="card-header">
+			<h3 class="card-title">Mentions légales</h3>
 		</div>
 		
-		<div class="box-body">		
+		<div class="card-body">		
 			
 			<strong>Éditeur</strong>
 
@@ -31,13 +31,13 @@
 	</div>
 
 
-	<div class="box box-success">
+	<div class="card card-outline card-success">
 
-		<div class="box-header with-border">
-			<h3 class="box-title">Conditions générales d'utilisation</h3>
+		<div class="card-header">
+			<h3 class="card-title">Conditions générales d'utilisation</h3>
 		</div>
 
-		<div class="box-body">
+		<div class="card-body">
 
 		  {% if conditions_utilisation != None %}
 		  	{{ conditions_utilisation|safe }}

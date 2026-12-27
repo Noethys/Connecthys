@@ -11,15 +11,15 @@
 
 	<!-- Liste des cotisations manquantes -->
 	<div class="row">
-		<div class="col-xs-12">
+		<div class="col-12">
 										  
-			<div class="box box-{% if liste_cotisations_manquantes|length > 0 %}danger{% else %}success{% endif %}">
-				<div class="box-header with-border">
-					<h3 class="box-title">Liste des cotisations manquantes</h3>
+			<div class="card card-outline card-{% if liste_cotisations_manquantes|length > 0 %}danger{% else %}success{% endif %}">
+				<div class="card-header">
+					<h3 class="card-title">Liste des cotisations manquantes</h3>
 				</div>
 			<!-- /.box-header -->
 				
-				<div class="box-body table-responsive">
+				<div class="card-body table-responsive">
 					{% if liste_cotisations_manquantes|length > 0 %}
 					
 					<p>Il reste {{ liste_cotisations_manquantes|length }} cotisation{% if liste_cotisations_manquantes|length > 1 %}s{% endif %} à mettre à jour :</p>
@@ -46,18 +46,18 @@
 
 	<!-- Liste des cotisations -->
 	<div class="row">
-		<div class="col-xs-12">
-			<div class="box box-primary">
-				<div class="box-header with-border">
-					<h3 class="box-title">Liste des dernières cotisations</h3>
+		<div class="col-12">
+			<div class="card card-outline card-primary">
+				<div class="card-header">
+					<h3 class="card-title">Liste des dernières cotisations</h3>
 				</div>
 			<!-- /.box-header -->
 				{% if liste_cotisations|length == 0 %}
-					<div class="box-body">
+					<div class="card-body">
 						Aucune cotisation à afficher
 					</div>
 				{% else %}
-					<div class="box-body table-responsive">
+					<div class="card-body table-responsive">
 						<table class="table table-bordered table-striped">
 							<tbody>
 								<tr>

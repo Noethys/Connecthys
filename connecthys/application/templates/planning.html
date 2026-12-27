@@ -15,7 +15,7 @@
 	</p>
 
 	<!-- Widget: user widget style 1 -->
-	<div class="box box-widget widget-user">
+	<div class="card widget-user">
 	<!-- Add the bg color to the header using any of the bg-* classes -->
 	{% set individu = dict_planning["inscription"].get_individu() %}
 	<div class="widget-user-header bg-{{ dict_planning['couleur'] }}">
@@ -23,9 +23,9 @@
 	  <h5 class="widget-user-desc">{{ individu.get_date_naiss() }}&nbsp;</h5>
 	</div>
 	<div class="widget-user-image">
-	  <img class="img-circle" src="{{ url_for('static', filename=individu.get_image()) }}" alt="User Avatar">
+	  <img class="rounded-circle" src="{{ url_for('static', filename=individu.get_image()) }}" alt="User Avatar">
 	</div>
-	<div class="box-footer">
+	<div class="card-footer">
 	  <div class="row">
 		<div class="col-sm-4 border-right">
 		  <div class="description-block">
@@ -61,7 +61,7 @@
 	{% set nbre_dates_attente = GetNbreDatesAttente(dict_planning) %}
 	{% if nbre_dates_attente > 0 %}
 		<div class="alert alert-danger alert-dismissible">
-			<button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+			<button type="button" class="btn-close btn-close-white" data-bs-dismiss="alert" aria-label="Fermer"></button>
 			<h4><i class="icon fa fa-warning"></i> Attention !</h4>
 			Il y a {{ nbre_dates_attente }} {% if nbre_dates_attente == 1 %}date qui comporte{% else %}dates qui comportent{% endif %} au moins une réservation en attente.
 		</div>
@@ -70,45 +70,45 @@
 
 		
 	<!-- Planning -->
-	<div class="box box-solid">
+	<div class="card">
 		
 		{% if dict_planning["periode"].introduction not in (None, "") %}
-		<div class="box-header with-border">
-			<h4 class="box-title"><small><i class="fa fa-info-circle"></i> {{ dict_planning["periode"].introduction }}</small></h4>
+		<div class="card-header">
+			<h4 class="card-title"><small><i class="fa fa-info-circle"></i> {{ dict_planning["periode"].introduction }}</small></h4>
 		</div>
 		{% endif %}
 		
-		<div id="div_table" class="box-body no-padding table-responsive">
+		<div id="div_table" class="card-body p-0 table-responsive">
 			{{ macros_planning.planning_body(dict_planning=dict_planning) }}
 		</div>
-		<div class="box-footer clearfix">
+		<div class="card-footer clearfix">
 				<!-- <a id="imprimer" href="{{ url_for('imprimer_reservations', IDindividu=dict_planning['inscription'].IDindividu, IDperiode=dict_planning['periode'].IDperiode, resultats="coucou") }}" target="_blank" class="btn btn-default"><i class="fa fa-print"></i> Imprimer</a> -->
 				<a id="imprimer" target="_blank" class="btn btn-default"><i class="fa fa-print"></i> Imprimer</a>
 				&nbsp;
-				<button type="button" id="appliquer_semaine_type" class="btn btn-default" data-toggle="modal" data-target="#modal_appliquer_semaine_type"><i class="fa fa-calendar-check-o"></i> Appliquer une semaine-type</button>
-				<ul class="pagination pagination-sm no-margin pull-right">
+				<button type="button" id="appliquer_semaine_type" class="btn btn-default" data-bs-toggle="modal" data-bs-target="#modal_appliquer_semaine_type"><i class="fa fa-calendar-check-o"></i> Appliquer une semaine-type</button>
+				<ul class="pagination pagination-sm m-0 float-end">
 				<li>
 					<button type="button" id="annuler" class="btn btn-danger" href="{{ url_for('reservations') }}">Annuler</button>
 				</li>
 				&nbsp;
 				<li>
-					<button type="button" id="envoyer" class="btn btn-primary" data-toggle="modal" data-target="#modal_confirmation_envoi">Envoyer la demande</button>
+					<button type="button" id="envoyer" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modal_confirmation_envoi">Envoyer la demande</button>
 				</li>
 			</ul>
 		</div>
 	</div>
 		
 	<!-- Légende -->
-	<div class="box box-solid">
-		<div class="box-header with-border">
-			<h3 class="box-title">Légende</h3>
+	<div class="card">
+		<div class="card-header">
+			<h3 class="card-title">Légende</h3>
 		</div>
 				
-		<div class="box-body">
+		<div class="card-body">
 			<div class="row">
-					<div class="col-sm-4 col-md-4"><small class="label bg-black"><i class="fa fa-check"></i></small> Réservation demandée</div>
-					<div class="col-sm-4 col-md-4"><small class="label bg-green"><i class="fa fa-check"></i></small> Réservation traitée et acceptée</div>
-					<div class="col-sm-4 col-md-4"><small class="label bg-red"><i class="fa fa-close"></i>&nbsp;</small> Réservation traitée mais en attente</div>
+					<div class="col-sm-4 col-md-4"><small class="badge bg-black"><i class="fa fa-check"></i></small> Réservation demandée</div>
+					<div class="col-sm-4 col-md-4"><small class="badge bg-green"><i class="fa fa-check"></i></small> Réservation traitée et acceptée</div>
+					<div class="col-sm-4 col-md-4"><small class="badge bg-red"><i class="fa fa-close"></i>&nbsp;</small> Réservation traitée mais en attente</div>
 			</div>	
 					
 <!-- 			<table class="table table-bordered">
@@ -123,14 +123,14 @@
 							<tr>
 								<td>
 									<ul class="list-unstyled">
-										<li><small class="label" style="background-color: #d7dcde;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</small> Non réservé </li>
-										<li><small class="label bg-black"><i class="fa fa-check"></i></small> Reservé </li>
+										<li><small class="badge" style="background-color: #d7dcde;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</small> Non réservé </li>
+										<li><small class="badge bg-black"><i class="fa fa-check"></i></small> Reservé </li>
 									</ul>
 								</td>
 								<td>
 									<ul class="list-unstyled">
-										<li><small class="label" style="background-color: #eaedee;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</small> Non réservé </li>
-										<li><small class="label" style="background-color: #eaedee;"><i class="fa fa-check"></i></small> Reservé </li>
+										<li><small class="badge" style="background-color: #eaedee;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</small> Non réservé </li>
+										<li><small class="badge" style="background-color: #eaedee;"><i class="fa fa-check"></i></small> Reservé </li>
 									</ul>
 								</td>
 							</tr>
@@ -138,10 +138,10 @@
 					</td>
 					<td>
 						<ul class="list-unstyled">
-							<li><small class="label bg-green"><i class="fa fa-check"></i></small> Présent</li>
-							<li><small class="label bg-red"><i class="fa fa-check"></i></small> Absence injustifiée</li>
-							<li><small class="label" style="background-color: #f39c12;"><i class="fa fa-close"></i>&nbsp;</small> Absence justifiée</li>
-							<li><small class="label bg-red">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</small> Attente</li>
+							<li><small class="badge bg-green"><i class="fa fa-check"></i></small> Présent</li>
+							<li><small class="badge bg-red"><i class="fa fa-check"></i></small> Absence injustifiée</li>
+							<li><small class="badge" style="background-color: #f39c12;"><i class="fa fa-close"></i>&nbsp;</small> Absence justifiée</li>
+							<li><small class="badge bg-red">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</small> Attente</li>
 						</ul>
 				</tr>
 			</table>
@@ -160,6 +160,5 @@
 	{{ super() }}
 	{{ macros_planning.planning_scripts(dict_planning=dict_planning) }}
 
-<!--	<script type="text/javascript" src="{{ url_for('static', filename='plugins/freeze-table/js/freeze-table.min.js') }}"></script>-->
 
 {%- endblock scripts %}
