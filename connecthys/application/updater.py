@@ -143,7 +143,7 @@ def Update(version=[], mode="", app=None):
     
     # Liste des exceptions
     if mode == "wsgi" :
-        liste_exceptions = ["/lib/", "connecthys.cgi", "run.py"]
+        liste_exceptions = ["/lib/", "connecthys.cgi", "run.py", ".htaccess"]
     else :
         liste_exceptions = []
         
