@@ -68,7 +68,7 @@ if config_ok == True :
     # Debugtoolbar
     if Config_application.DEBUG == True :
         app.config['DEBUG_TB_INTERCEPT_REDIRECTS'] = False
-        app.config['DEBUG_TB_PROFILER_ENABLED'] = True
+        app.config['DEBUG_TB_PROFILER_ENABLED'] = False
         app.config['DEBUG_TB_PANELS'] = (
             'flask_debugtoolbar.panels.versions.VersionDebugPanel',
             # 'flask_debugtoolbar.panels.timer.TimerDebugPanel', # Désactivé car cause un bug
